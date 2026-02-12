@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Master - Test Your Knowledge</title>
+    <meta name="description"
+        content="Challenge yourself with trivia questions across multiple topics including Space, Sharks, History, Science, Movies, and Sports.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Topic Selection View -->
+    <div id="topic-view" class="view active">
+        <div class="container">
+            <header class="header">
+                <h1 class="title">🎯 Trivia Master</h1>
+                <p class="subtitle">Choose your topic and test your knowledge!</p>
+            </header>
+
+            <div class="topics-grid" id="topics-grid">
+                <div class="topic-card" data-topic="space">
+                    <div class="topic-icon">🚀</div>
+                    <h2 class="topic-title">Space</h2>
+                    <p class="topic-description">Explore the cosmos and celestial wonders</p>
+                    <div class="topic-medal" data-topic="space"></div>
+                </div>
+
+                <div class="topic-card" data-topic="sharks">
+                    <div class="topic-icon">🦈</div>
+                    <h2 class="topic-title">Sharks</h2>
+                    <p class="topic-description">Dive deep into shark facts and mysteries</p>
+                    <div class="topic-medal" data-topic="sharks"></div>
+                </div>
+
+                <div class="topic-card" data-topic="history">
+                    <div class="topic-icon">📜</div>
+                    <h2 class="topic-title">History</h2>
+                    <p class="topic-description">Journey through time and civilizations</p>
+                    <div class="topic-medal" data-topic="history"></div>
+                </div>
+
+                <div class="topic-card" data-topic="science">
+                    <div class="topic-icon">🔬</div>
+                    <h2 class="topic-title">Science</h2>
+                    <p class="topic-description">Discover the wonders of scientific knowledge</p>
+                    <div class="topic-medal" data-topic="science"></div>
+                </div>
+
+                <div class="topic-card" data-topic="movies">
+                    <div class="topic-icon">🎬</div>
+                    <h2 class="topic-title">Movies</h2>
+                    <p class="topic-description">Test your cinema and film knowledge</p>
+                    <div class="topic-medal" data-topic="movies"></div>
+                </div>
+
+                <div class="topic-card" data-topic="sports">
+                    <div class="topic-icon">⚽</div>
+                    <h2 class="topic-title">Sports</h2>
+                    <p class="topic-description">Challenge your sports trivia expertise</p>
+                    <div class="topic-medal" data-topic="sports"></div>
+                </div>
+
+                <div class="topic-card" data-topic="geography">
+                    <div class="topic-icon">🌍</div>
+                    <h2 class="topic-title">Geography</h2>
+                    <p class="topic-description">Explore countries, capitals, and landmarks</p>
+                    <div class="topic-medal" data-topic="geography"></div>
+                </div>
+
+                <div class="topic-card" data-topic="music">
+                    <div class="topic-icon">🎵</div>
+                    <h2 class="topic-title">Music</h2>
+                    <p class="topic-description">Test your knowledge of artists and songs</p>
+                    <div class="topic-medal" data-topic="music"></div>
+                </div>
+
+                <div class="topic-card" data-topic="animals">
+                    <div class="topic-icon">🦁</div>
+                    <h2 class="topic-title">Animals</h2>
+                    <p class="topic-description">Discover wildlife and animal behavior</p>
+                    <div class="topic-medal" data-topic="animals"></div>
+                </div>
+
+                <div class="topic-card" data-topic="technology">
+                    <div class="topic-icon">💻</div>
+                    <h2 class="topic-title">Technology</h2>
+                    <p class="topic-description">Dive into computers and innovations</p>
+                    <div class="topic-medal" data-topic="technology"></div>
+                </div>
+
+                <div class="topic-card" data-topic="food">
+                    <div class="topic-icon">🍕</div>
+                    <h2 class="topic-title">Food & Cooking</h2>
+                    <p class="topic-description">Savor cuisine and culinary knowledge</p>
+                    <div class="topic-medal" data-topic="food"></div>
+                </div>
+
+                <div class="topic-card" data-topic="art">
+                    <div class="topic-icon">🎨</div>
+                    <h2 class="topic-title">Art</h2>
+                    <p class="topic-description">Appreciate masterpieces and artists</p>
+                    <div class="topic-medal" data-topic="art"></div>
+                </div>
+
+                <div class="topic-card" data-topic="mythology">
+                    <div class="topic-icon">⚡</div>
+                    <h2 class="topic-title">Mythology</h2>
+                    <p class="topic-description">Uncover ancient myths and legends</p>
+                    <div class="topic-medal" data-topic="mythology"></div>
+                </div>
+
+                <div class="topic-card" data-topic="videogames">
+                    <div class="topic-icon">🎮</div>
+                    <h2 class="topic-title">Video Games</h2>
+                    <p class="topic-description">Level up your gaming knowledge</p>
+                    <div class="topic-medal" data-topic="videogames"></div>
+                </div>
+
+                <div class="topic-card" data-topic="literature">
+                    <div class="topic-icon">📚</div>
+                    <h2 class="topic-title">Literature</h2>
+                    <p class="topic-description">Journey through books and authors</p>
+                    <div class="topic-medal" data-topic="literature"></div>
+                </div>
+
+                <div class="topic-card" data-topic="nature">
+                    <div class="topic-icon">🌲</div>
+                    <h2 class="topic-title">Nature</h2>
+                    <p class="topic-description">Explore plants, ecosystems, and weather</p>
+                    <div class="topic-medal" data-topic="nature"></div>
+                </div>
+
+                <div class="topic-card" data-topic="biology">
+                    <div class="topic-icon">🧬</div>
+                    <h2 class="topic-title">Biology</h2>
+                    <p class="topic-description">Discover life sciences and organisms</p>
+                    <div class="topic-medal" data-topic="biology"></div>
+                </div>
+
+                <div class="topic-card" data-topic="anatomy">
+                    <div class="topic-icon">🫀</div>
+                    <h2 class="topic-title">Anatomy</h2>
+                    <p class="topic-description">Explore the human body and its systems</p>
+                    <div class="topic-medal" data-topic="anatomy"></div>
+                </div>
+
+                <div class="topic-card" data-topic="books">
+                    <div class="topic-icon">📖</div>
+                    <h2 class="topic-title">Books</h2>
+                    <p class="topic-description">Classic and modern literary works</p>
+                    <div class="topic-medal" data-topic="books"></div>
+                </div>
+
+                <div class="topic-card" data-topic="engineering">
+                    <div class="topic-icon">⚙️</div>
+                    <h2 class="topic-title">Engineering</h2>
+                    <p class="topic-description">Innovations and technical marvels</p>
+                    <div class="topic-medal" data-topic="engineering"></div>
+                </div>
+
+                <div class="topic-card" data-topic="chemistry">
+                    <div class="topic-icon">🧪</div>
+                    <h2 class="topic-title">Chemistry</h2>
+                    <p class="topic-description">Elements, compounds, and reactions</p>
+                    <div class="topic-medal" data-topic="chemistry"></div>
+                </div>
+
+                <div class="topic-card" data-topic="physics">
+                    <div class="topic-icon">⚛️</div>
+                    <h2 class="topic-title">Physics</h2>
+                    <p class="topic-description">Laws of motion and energy</p>
+                    <div class="topic-medal" data-topic="physics"></div>
+                </div>
+
+                <div class="topic-card" data-topic="mathematics">
+                    <div class="topic-icon">➗</div>
+                    <h2 class="topic-title">Mathematics</h2>
+                    <p class="topic-description">Numbers, equations, and theorems</p>
+                    <div class="topic-medal" data-topic="mathematics"></div>
+                </div>
+
+                <div class="topic-card" data-topic="astronomy">
+                    <div class="topic-icon">🔭</div>
+                    <h2 class="topic-title">Astronomy</h2>
+                    <p class="topic-description">Stars, planets, and galaxies</p>
+                    <div class="topic-medal" data-topic="astronomy"></div>
+                </div>
+
+                <div class="topic-card" data-topic="psychology">
+                    <div class="topic-icon">🧠</div>
+                    <h2 class="topic-title">Psychology</h2>
+                    <p class="topic-description">Mind, behavior, and mental processes</p>
+                    <div class="topic-medal" data-topic="psychology"></div>
+                </div>
+
+                <div class="topic-card" data-topic="philosophy">
+                    <div class="topic-icon">💭</div>
+                    <h2 class="topic-title">Philosophy</h2>
+                    <p class="topic-description">Great thinkers and ideas</p>
+                    <div class="topic-medal" data-topic="philosophy"></div>
+                </div>
+
+                <div class="topic-card" data-topic="religions">
+                    <div class="topic-icon">🕉️</div>
+                    <h2 class="topic-title">World Religions</h2>
+                    <p class="topic-description">Beliefs and spiritual traditions</p>
+                    <div class="topic-medal" data-topic="religions"></div>
+                </div>
+
+                <div class="topic-card" data-topic="architecture">
+                    <div class="topic-icon">🏛️</div>
+                    <h2 class="topic-title">Architecture</h2>
+                    <p class="topic-description">Buildings and structural design</p>
+                    <div class="topic-medal" data-topic="architecture"></div>
+                </div>
+
+                <div class="topic-card" data-topic="fashion">
+                    <div class="topic-icon">👗</div>
+                    <h2 class="topic-title">Fashion</h2>
+                    <p class="topic-description">Style, designers, and trends</p>
+                    <div class="topic-medal" data-topic="fashion"></div>
+                </div>
+
+                <div class="topic-card" data-topic="photography">
+                    <div class="topic-icon">📷</div>
+                    <h2 class="topic-title">Photography</h2>
+                    <p class="topic-description">Cameras, techniques, and famous photos</p>
+                    <div class="topic-medal" data-topic="photography"></div>
+                </div>
+
+                <div class="topic-card" data-topic="theater">
+                    <div class="topic-icon">🎭</div>
+                    <h2 class="topic-title">Theater</h2>
+                    <p class="topic-description">Plays, musicals, and performances</p>
+                    <div class="topic-medal" data-topic="theater"></div>
+                </div>
+
+                <div class="topic-card" data-topic="dance">
+                    <div class="topic-icon">💃</div>
+                    <h2 class="topic-title">Dance</h2>
+                    <p class="topic-description">Ballet, hip-hop, and world dance</p>
+                    <div class="topic-medal" data-topic="dance"></div>
+                </div>
+
+                <div class="topic-card" data-topic="classical">
+                    <div class="topic-icon">🎼</div>
+                    <h2 class="topic-title">Classical Music</h2>
+                    <p class="topic-description">Composers and orchestral works</p>
+                    <div class="topic-medal" data-topic="classical"></div>
+                </div>
+
+                <div class="topic-card" data-topic="rock">
+                    <div class="topic-icon">🎸</div>
+                    <h2 class="topic-title">Rock Music</h2>
+                    <p class="topic-description">Legends and iconic rock bands</p>
+                    <div class="topic-medal" data-topic="rock"></div>
+                </div>
+
+                <div class="topic-card" data-topic="popculture">
+                    <div class="topic-icon">🌟</div>
+                    <h2 class="topic-title">Pop Culture</h2>
+                    <p class="topic-description">Trends, memes, and viral moments</p>
+                    <div class="topic-medal" data-topic="popculture"></div>
+                </div>
+
+                <div class="topic-card" data-topic="tvshows">
+                    <div class="topic-icon">📺</div>
+                    <h2 class="topic-title">TV Shows</h2>
+                    <p class="topic-description">Series, sitcoms, and dramas</p>
+                    <div class="topic-medal" data-topic="tvshows"></div>
+                </div>
+
+                <div class="topic-card" data-topic="anime">
+                    <div class="topic-icon">🎌</div>
+                    <h2 class="topic-title">Anime & Manga</h2>
+                    <p class="topic-description">Japanese animation and comics</p>
+                    <div class="topic-medal" data-topic="anime"></div>
+                </div>
+
+                <div class="topic-card" data-topic="comics">
+                    <div class="topic-icon">🦸</div>
+                    <h2 class="topic-title">Comics & Superheroes</h2>
+                    <p class="topic-description">Marvel, DC, and comic book heroes</p>
+                    <div class="topic-medal" data-topic="comics"></div>
+                </div>
+
+                <div class="topic-card" data-topic="boardgames">
+                    <div class="topic-icon">🎲</div>
+                    <h2 class="topic-title">Board Games</h2>
+                    <p class="topic-description">Classic and modern tabletop games</p>
+                    <div class="topic-medal" data-topic="boardgames"></div>
+                </div>
+
+                <div class="topic-card" data-topic="chess">
+                    <div class="topic-icon">♟️</div>
+                    <h2 class="topic-title">Chess</h2>
+                    <p class="topic-description">Strategy, masters, and famous games</p>
+                    <div class="topic-medal" data-topic="chess"></div>
+                </div>
+
+                <div class="topic-card" data-topic="olympics">
+                    <div class="topic-icon">🏅</div>
+                    <h2 class="topic-title">Olympics</h2>
+                    <p class="topic-description">Summer and winter Olympic games</p>
+                    <div class="topic-medal" data-topic="olympics"></div>
+                </div>
+
+                <div class="topic-card" data-topic="soccer">
+                    <div class="topic-icon">⚽</div>
+                    <h2 class="topic-title">Soccer</h2>
+                    <p class="topic-description">World Cup, leagues, and players</p>
+                    <div class="topic-medal" data-topic="soccer"></div>
+                </div>
+
+                <div class="topic-card" data-topic="basketball">
+                    <div class="topic-icon">🏀</div>
+                    <h2 class="topic-title">Basketball</h2>
+                    <p class="topic-description">NBA, legends, and championships</p>
+                    <div class="topic-medal" data-topic="basketball"></div>
+                </div>
+
+                <div class="topic-card" data-topic="football">
+                    <div class="topic-icon">🏈</div>
+                    <h2 class="topic-title">American Football</h2>
+                    <p class="topic-description">NFL, Super Bowl, and gridiron glory</p>
+                    <div class="topic-medal" data-topic="football"></div>
+                </div>
+
+                <div class="topic-card" data-topic="baseball">
+                    <div class="topic-icon">⚾</div>
+                    <h2 class="topic-title">Baseball</h2>
+                    <p class="topic-description">MLB, World Series, and home runs</p>
+                    <div class="topic-medal" data-topic="baseball"></div>
+                </div>
+
+                <div class="topic-card" data-topic="cars">
+                    <div class="topic-icon">🏎️</div>
+                    <h2 class="topic-title">Cars & Automobiles</h2>
+                    <p class="topic-description">Brands, models, and racing</p>
+                    <div class="topic-medal" data-topic="cars"></div>
+                </div>
+
+                <div class="topic-card" data-topic="aviation">
+                    <div class="topic-icon">✈️</div>
+                    <h2 class="topic-title">Aviation</h2>
+                    <p class="topic-description">Aircraft, pilots, and flight history</p>
+                    <div class="topic-medal" data-topic="aviation"></div>
+                </div>
+
+                <div class="topic-card" data-topic="trains">
+                    <div class="topic-icon">🚂</div>
+                    <h2 class="topic-title">Trains & Railways</h2>
+                    <p class="topic-description">Locomotives and railroad history</p>
+                    <div class="topic-medal" data-topic="trains"></div>
+                </div>
+
+                <div class="topic-card" data-topic="ships">
+                    <div class="topic-icon">⚓</div>
+                    <h2 class="topic-title">Ships & Naval History</h2>
+                    <p class="topic-description">Vessels, navies, and maritime tales</p>
+                    <div class="topic-medal" data-topic="ships"></div>
+                </div>
+
+                <div class="topic-card" data-topic="ancient">
+                    <div class="topic-icon">🏺</div>
+                    <h2 class="topic-title">Ancient Civilizations</h2>
+                    <p class="topic-description">Egypt, Rome, Greece, and beyond</p>
+                    <div class="topic-medal" data-topic="ancient"></div>
+                </div>
+
+                <div class="topic-card" data-topic="dinosaurs">
+                    <div class="topic-icon">🦕</div>
+                    <h2 class="topic-title">Dinosaurs</h2>
+                    <p class="topic-description">Prehistoric creatures and fossils</p>
+                    <div class="topic-medal" data-topic="dinosaurs"></div>
+                </div>
+
+                <div class="topic-card" data-topic="cooking">
+                    <div class="topic-icon">👨‍🍳</div>
+                    <h2 class="topic-title">Cooking Techniques</h2>
+                    <p class="topic-description">Culinary methods and skills</p>
+                    <div class="topic-medal" data-topic="cooking"></div>
+                </div>
+
+                <div class="topic-card" data-topic="wine">
+                    <div class="topic-icon">🍷</div>
+                    <h2 class="topic-title">Wine & Spirits</h2>
+                    <p class="topic-description">Beverages and brewing</p>
+                    <div class="topic-medal" data-topic="wine"></div>
+                </div>
+
+                <div class="topic-card" data-topic="gardening">
+                    <div class="topic-icon">🌱</div>
+                    <h2 class="topic-title">Gardening</h2>
+                    <p class="topic-description">Plants, flowers, and cultivation</p>
+                    <div class="topic-medal" data-topic="gardening"></div>
+                </div>
+
+                <div class="topic-card" data-topic="programming">
+                    <div class="topic-icon">💻</div>
+                    <h2 class="topic-title">Computers & Programming</h2>
+                    <p class="topic-description">Code, software, and tech</p>
+                    <div class="topic-medal" data-topic="programming"></div>
+                </div>
+
+                <div class="topic-card" data-topic="internet">
+                    <div class="topic-icon">🌐</div>
+                    <h2 class="topic-title">Internet Culture</h2>
+                    <p class="topic-description">Memes, viral trends, and online history</p>
+                    <div class="topic-medal" data-topic="internet"></div>
+                </div>
+
+                <div class="topic-card" data-topic="fitness">
+                    <div class="topic-icon">💪</div>
+                    <h2 class="topic-title">Fitness & Exercise</h2>
+                    <p class="topic-description">Workouts, health, and wellness</p>
+                    <div class="topic-medal" data-topic="fitness"></div>
+                </div>
+
+                <div class="topic-card" data-topic="esports">
+                    <div class="topic-icon">🎮</div>
+                    <h2 class="topic-title">Esports</h2>
+                    <p class="topic-description">Competitive gaming and tournaments</p>
+                    <div class="topic-medal" data-topic="esports"></div>
+                </div>
+
+                <div class="topic-card" data-topic="podcasts">
+                    <div class="topic-icon">🎙️</div>
+                    <h2 class="topic-title">Podcasts</h2>
+                    <p class="topic-description">Popular shows and audio content</p>
+                    <div class="topic-medal" data-topic="podcasts"></div>
+                </div>
+
+                <div class="topic-card" data-topic="weather">
+                    <div class="topic-icon">🌦️</div>
+                    <h2 class="topic-title">Weather & Climate</h2>
+                    <p class="topic-description">Meteorology and atmospheric science</p>
+                    <div class="topic-medal" data-topic="weather"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz View -->
+    <div id="quiz-view" class="view">
+        <div class="container">
+            <div class="quiz-header">
+                <button id="back-to-topics-btn" class="back-btn">← Back to Topics</button>
+                <div class="progress-info">
+                    <span id="question-counter" class="question-counter">Question 1 of 15</span>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <h2 id="question-text" class="question-text"></h2>
+
+                <div id="answers-container" class="answers-container">
+                    <button class="answer-btn" data-answer="0"></button>
+                    <button class="answer-btn" data-answer="1"></button>
+                    <button class="answer-btn" data-answer="2"></button>
+                    <button class="answer-btn" data-answer="3"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results View -->
+    <div id="results-view" class="view">
+        <div class="container">
+            <div class="results-content">
+                <div class="results-icon">🏆</div>
+                <h1 class="results-title">Quiz Complete!</h1>
+
+                <div class="score-display">
+                    <div class="score-number">
+                        <span id="final-score">0</span>
+                        <span class="score-total">/ 15</span>
+                    </div>
+                    <div class="score-percentage" id="score-percentage">0%</div>
+                </div>
+
+                <p id="results-message" class="results-message"></p>
+
+                <button id="return-to-topics-btn" class="primary-btn">Try Another Topic</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

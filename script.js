@@ -1,0 +1,1303 @@
+// ===== Trivia Questions Database =====
+const triviaData = {
+    space: [
+        { question: "What is the largest planet in our solar system?", answers: ["Jupiter", "Saturn", "Neptune", "Earth"], correct: 0 },
+        { question: "How long does it take light from the Sun to reach Earth?", answers: ["8 minutes", "1 hour", "24 hours", "1 second"], correct: 0 },
+        { question: "What is the name of the closest galaxy to the Milky Way?", answers: ["Andromeda", "Triangulum", "Whirlpool", "Sombrero"], correct: 0 },
+        { question: "Which planet is known as the Red Planet?", answers: ["Mars", "Venus", "Mercury", "Jupiter"], correct: 0 },
+        { question: "What is the hottest planet in our solar system?", answers: ["Venus", "Mercury", "Mars", "Jupiter"], correct: 0 },
+        { question: "How many moons does Mars have?", answers: ["2", "1", "4", "0"], correct: 0 },
+        { question: "What is the name of Saturn's largest moon?", answers: ["Titan", "Europa", "Ganymede", "Io"], correct: 0 },
+        { question: "Which planet has the most moons?", answers: ["Saturn", "Jupiter", "Uranus", "Neptune"], correct: 0 },
+        { question: "What is a light-year?", answers: ["Distance light travels in a year", "Time for light to circle Earth", "Age of a star", "Speed of light"], correct: 0 },
+        { question: "What is the name of the first artificial satellite?", answers: ["Sputnik 1", "Explorer 1", "Vanguard 1", "Apollo 1"], correct: 0 },
+        { question: "Which planet rotates on its side?", answers: ["Uranus", "Neptune", "Saturn", "Jupiter"], correct: 0 },
+        { question: "What is the Great Red Spot on Jupiter?", answers: ["A giant storm", "A crater", "A moon", "A volcano"], correct: 0 },
+        { question: "How many planets in our solar system have rings?", answers: ["4", "2", "1", "6"], correct: 0 },
+        { question: "What is the smallest planet in our solar system?", answers: ["Mercury", "Mars", "Pluto", "Venus"], correct: 0 },
+        { question: "What galaxy do we live in?", answers: ["Milky Way", "Andromeda", "Triangulum", "Whirlpool"], correct: 0 }
+    ],
+    sharks: [
+        { question: "What is the largest species of shark?", answers: ["Whale shark", "Great white shark", "Tiger shark", "Hammerhead shark"], correct: 0 },
+        { question: "How many bones do sharks have?", answers: ["0", "206", "100", "50"], correct: 0 },
+        { question: "What is a group of sharks called?", answers: ["A shiver", "A school", "A pod", "A pack"], correct: 0 },
+        { question: "How many senses do sharks have?", answers: ["6", "5", "7", "4"], correct: 0 },
+        { question: "What is the fastest species of shark?", answers: ["Shortfin mako", "Great white", "Tiger shark", "Bull shark"], correct: 0 },
+        { question: "How long have sharks existed on Earth?", answers: ["450 million years", "100 million years", "50 million years", "1 billion years"], correct: 0 },
+        { question: "What is the smallest shark species?", answers: ["Dwarf lantern shark", "Cookie cutter shark", "Pygmy shark", "Spined pygmy shark"], correct: 0 },
+        { question: "How many rows of teeth can a shark have?", answers: ["Up to 15", "2", "5", "20"], correct: 0 },
+        { question: "What do sharks use to detect electrical fields?", answers: ["Ampullae of Lorenzini", "Lateral line", "Gills", "Fins"], correct: 0 },
+        { question: "Which shark can live in both salt and fresh water?", answers: ["Bull shark", "Great white", "Tiger shark", "Hammerhead"], correct: 0 },
+        { question: "How do most sharks reproduce?", answers: ["Live birth", "Eggs only", "Budding", "Splitting"], correct: 0 },
+        { question: "What is the deepest living shark?", answers: ["Portuguese dogfish", "Goblin shark", "Frilled shark", "Greenland shark"], correct: 0 },
+        { question: "How many gill slits do most sharks have?", answers: ["5", "3", "7", "4"], correct: 0 },
+        { question: "Which shark is known for its hammer-shaped head?", answers: ["Hammerhead shark", "Bull shark", "Tiger shark", "Nurse shark"], correct: 0 },
+        { question: "What percentage of shark species are dangerous to humans?", answers: ["Less than 10%", "50%", "25%", "75%"], correct: 0 }
+    ],
+    history: [
+        { question: "In which year did World War II end?", answers: ["1945", "1944", "1946", "1943"], correct: 0 },
+        { question: "Who was the first President of the United States?", answers: ["George Washington", "Thomas Jefferson", "John Adams", "Benjamin Franklin"], correct: 0 },
+        { question: "Which ancient wonder is still standing today?", answers: ["Great Pyramid of Giza", "Hanging Gardens", "Colossus of Rhodes", "Lighthouse of Alexandria"], correct: 0 },
+        { question: "What year did the Berlin Wall fall?", answers: ["1989", "1991", "1987", "1985"], correct: 0 },
+        { question: "Who was the first person to walk on the moon?", answers: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "John Glenn"], correct: 0 },
+        { question: "Which empire built Machu Picchu?", answers: ["Inca", "Aztec", "Maya", "Olmec"], correct: 0 },
+        { question: "In which year did the Titanic sink?", answers: ["1912", "1910", "1915", "1920"], correct: 0 },
+        { question: "Who painted the Mona Lisa?", answers: ["Leonardo da Vinci", "Michelangelo", "Raphael", "Donatello"], correct: 0 },
+        { question: "What year did Christopher Columbus reach the Americas?", answers: ["1492", "1500", "1485", "1510"], correct: 0 },
+        { question: "Which country gifted the Statue of Liberty to the USA?", answers: ["France", "England", "Spain", "Italy"], correct: 0 },
+        { question: "Who was the first female Prime Minister of the UK?", answers: ["Margaret Thatcher", "Theresa May", "Queen Elizabeth II", "Queen Victoria"], correct: 0 },
+        { question: "What ancient civilization built the pyramids?", answers: ["Egyptians", "Greeks", "Romans", "Persians"], correct: 0 },
+        { question: "In which year did the American Civil War begin?", answers: ["1861", "1865", "1850", "1870"], correct: 0 },
+        { question: "Who wrote the Declaration of Independence?", answers: ["Thomas Jefferson", "George Washington", "Benjamin Franklin", "John Adams"], correct: 0 },
+        { question: "Which war was fought between 1950-1953?", answers: ["Korean War", "Vietnam War", "Gulf War", "Cold War"], correct: 0 }
+    ],
+    science: [
+        { question: "What is the chemical symbol for gold?", answers: ["Au", "Ag", "Fe", "Cu"], correct: 0 },
+        { question: "What is the powerhouse of the cell?", answers: ["Mitochondria", "Nucleus", "Ribosome", "Chloroplast"], correct: 0 },
+        { question: "What is the speed of light in vacuum?", answers: ["299,792 km/s", "150,000 km/s", "500,000 km/s", "100,000 km/s"], correct: 0 },
+        { question: "How many elements are in the periodic table?", answers: ["118", "92", "100", "150"], correct: 0 },
+        { question: "What is the hardest natural substance on Earth?", answers: ["Diamond", "Steel", "Titanium", "Graphene"], correct: 0 },
+        { question: "What gas do plants absorb from the atmosphere?", answers: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"], correct: 0 },
+        { question: "What is the smallest unit of life?", answers: ["Cell", "Atom", "Molecule", "Tissue"], correct: 0 },
+        { question: "What is the most abundant gas in Earth's atmosphere?", answers: ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"], correct: 0 },
+        { question: "What is the pH of pure water?", answers: ["7", "0", "14", "10"], correct: 0 },
+        { question: "What is the study of earthquakes called?", answers: ["Seismology", "Geology", "Meteorology", "Volcanology"], correct: 0 },
+        { question: "How many chromosomes do humans have?", answers: ["46", "23", "48", "44"], correct: 0 },
+        { question: "What is the largest organ in the human body?", answers: ["Skin", "Liver", "Brain", "Heart"], correct: 0 },
+        { question: "What is the freezing point of water in Celsius?", answers: ["0°C", "32°C", "-10°C", "100°C"], correct: 0 },
+        { question: "What particle has a negative charge?", answers: ["Electron", "Proton", "Neutron", "Photon"], correct: 0 },
+        { question: "What is the study of fungi called?", answers: ["Mycology", "Botany", "Zoology", "Microbiology"], correct: 0 }
+    ],
+    movies: [
+        { question: "Which movie won the first Academy Award for Best Picture?", answers: ["Wings", "The Jazz Singer", "Sunrise", "7th Heaven"], correct: 0 },
+        { question: "Who directed 'Jurassic Park'?", answers: ["Steven Spielberg", "James Cameron", "George Lucas", "Ridley Scott"], correct: 0 },
+        { question: "What year was the first 'Star Wars' movie released?", answers: ["1977", "1980", "1975", "1983"], correct: 0 },
+        { question: "Which movie features the line 'Here's looking at you, kid'?", answers: ["Casablanca", "Gone with the Wind", "The Maltese Falcon", "Citizen Kane"], correct: 0 },
+        { question: "Who played Iron Man in the Marvel Cinematic Universe?", answers: ["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "Mark Ruffalo"], correct: 0 },
+        { question: "What is the highest-grossing film of all time (unadjusted)?", answers: ["Avatar", "Avengers: Endgame", "Titanic", "Star Wars"], correct: 0 },
+        { question: "Which movie won the most Oscars ever?", answers: ["Ben-Hur, Titanic, Lord of the Rings (11 each)", "Gone with the Wind", "The Godfather", "Schindler's List"], correct: 0 },
+        { question: "Who directed 'The Godfather'?", answers: ["Francis Ford Coppola", "Martin Scorsese", "Stanley Kubrick", "Alfred Hitchcock"], correct: 0 },
+        { question: "What is the name of the island in 'Jurassic Park'?", answers: ["Isla Nublar", "Isla Sorna", "Skull Island", "Fantasy Island"], correct: 0 },
+        { question: "Which actor played Jack in 'Titanic'?", answers: ["Leonardo DiCaprio", "Brad Pitt", "Tom Cruise", "Matt Damon"], correct: 0 },
+        { question: "What is the name of Harry Potter's owl?", answers: ["Hedwig", "Errol", "Pigwidgeon", "Fawkes"], correct: 0 },
+        { question: "Which movie features a character named Forrest Gump?", answers: ["Forrest Gump", "The Green Mile", "Cast Away", "Philadelphia"], correct: 0 },
+        { question: "Who composed the music for 'Star Wars'?", answers: ["John Williams", "Hans Zimmer", "Ennio Morricone", "Danny Elfman"], correct: 0 },
+        { question: "What is the name of the fictional African country in 'Black Panther'?", answers: ["Wakanda", "Zamunda", "Genovia", "Latveria"], correct: 0 },
+        { question: "Which film won Best Picture at the 2020 Oscars?", answers: ["Parasite", "1917", "Joker", "Once Upon a Time in Hollywood"], correct: 0 }
+    ],
+    sports: [
+        { question: "How many players are on a soccer team on the field?", answers: ["11", "10", "9", "12"], correct: 0 },
+        { question: "What is the diameter of a basketball hoop in inches?", answers: ["18", "16", "20", "15"], correct: 0 },
+        { question: "How many Grand Slam tournaments are there in tennis?", answers: ["4", "3", "5", "6"], correct: 0 },
+        { question: "What sport is known as 'The Sport of Kings'?", answers: ["Horse racing", "Polo", "Golf", "Cricket"], correct: 0 },
+        { question: "How many points is a touchdown worth in American football?", answers: ["6", "7", "5", "8"], correct: 0 },
+        { question: "What is the maximum score in a single frame of bowling?", answers: ["30", "20", "10", "300"], correct: 0 },
+        { question: "How long is an Olympic swimming pool in meters?", answers: ["50", "25", "100", "75"], correct: 0 },
+        { question: "What is the national sport of Canada?", answers: ["Lacrosse and Ice Hockey", "Ice Hockey only", "Basketball", "Baseball"], correct: 0 },
+        { question: "How many holes are played in a standard round of golf?", answers: ["18", "9", "27", "36"], correct: 0 },
+        { question: "What is the only sport to be played on the moon?", answers: ["Golf", "Baseball", "Football", "Frisbee"], correct: 0 },
+        { question: "How many rings are on the Olympic flag?", answers: ["5", "6", "4", "7"], correct: 0 },
+        { question: "What is the term for zero in tennis?", answers: ["Love", "Nil", "Zero", "Nought"], correct: 0 },
+        { question: "How many players are on a baseball team on the field?", answers: ["9", "10", "11", "8"], correct: 0 },
+        { question: "What is the highest possible break in snooker?", answers: ["147", "180", "150", "200"], correct: 0 },
+        { question: "How many minutes are in a professional soccer match?", answers: ["90", "80", "100", "120"], correct: 0 }
+    ],
+    geography: [
+        { question: "What is the capital of Australia?", answers: ["Canberra", "Sydney", "Melbourne", "Brisbane"], correct: 0 },
+        { question: "Which is the longest river in the world?", answers: ["Nile", "Amazon", "Yangtze", "Mississippi"], correct: 0 },
+        { question: "How many countries are in Africa?", answers: ["54", "48", "62", "50"], correct: 0 },
+        { question: "What is the smallest country in the world?", answers: ["Vatican City", "Monaco", "San Marino", "Liechtenstein"], correct: 0 },
+        { question: "Which desert is the largest in the world?", answers: ["Antarctic Desert", "Sahara", "Arabian", "Gobi"], correct: 0 },
+        { question: "What is the highest mountain in North America?", answers: ["Denali", "Mount Logan", "Mount Whitney", "Pikes Peak"], correct: 0 },
+        { question: "Which ocean is the deepest?", answers: ["Pacific", "Atlantic", "Indian", "Arctic"], correct: 0 },
+        { question: "What is the capital of Canada?", answers: ["Ottawa", "Toronto", "Montreal", "Vancouver"], correct: 0 },
+        { question: "How many time zones does Russia have?", answers: ["11", "9", "7", "13"], correct: 0 },
+        { question: "Which country has the most islands?", answers: ["Sweden", "Finland", "Norway", "Indonesia"], correct: 0 },
+        { question: "What is the largest lake in the world?", answers: ["Caspian Sea", "Lake Superior", "Lake Victoria", "Lake Baikal"], correct: 0 },
+        { question: "Which city is known as the 'City of Love'?", answers: ["Paris", "Venice", "Rome", "Vienna"], correct: 0 },
+        { question: "What is the driest place on Earth?", answers: ["Atacama Desert", "Death Valley", "Sahara", "Antarctica"], correct: 0 },
+        { question: "Which country is home to the Great Barrier Reef?", answers: ["Australia", "Indonesia", "Philippines", "Fiji"], correct: 0 },
+        { question: "What is the largest country by land area?", answers: ["Russia", "Canada", "China", "United States"], correct: 0 }
+    ],
+    music: [
+        { question: "Who is known as the 'King of Pop'?", answers: ["Michael Jackson", "Elvis Presley", "Prince", "Freddie Mercury"], correct: 0 },
+        { question: "Which instrument has 88 keys?", answers: ["Piano", "Organ", "Harpsichord", "Accordion"], correct: 0 },
+        { question: "What does 'piano' mean in musical terms?", answers: ["Soft", "Loud", "Fast", "Slow"], correct: 0 },
+        { question: "Who composed the 'Four Seasons'?", answers: ["Vivaldi", "Bach", "Mozart", "Beethoven"], correct: 0 },
+        { question: "Which band released the album 'Abbey Road'?", answers: ["The Beatles", "The Rolling Stones", "Led Zeppelin", "Pink Floyd"], correct: 0 },
+        { question: "What is the highest female singing voice?", answers: ["Soprano", "Alto", "Mezzo-soprano", "Contralto"], correct: 0 },
+        { question: "Which musical note is between G and A?", answers: ["G# or Ab", "F#", "A#", "C#"], correct: 0 },
+        { question: "Who sang 'Purple Rain'?", answers: ["Prince", "Michael Jackson", "David Bowie", "Stevie Wonder"], correct: 0 },
+        { question: "How many strings does a standard guitar have?", answers: ["6", "5", "7", "8"], correct: 0 },
+        { question: "Which country is the birthplace of reggae music?", answers: ["Jamaica", "Cuba", "Trinidad", "Haiti"], correct: 0 },
+        { question: "What is the longest-running Broadway show?", answers: ["The Phantom of the Opera", "Cats", "Les Misérables", "Chicago"], correct: 0 },
+        { question: "Who is the best-selling female artist of all time?", answers: ["Madonna", "Mariah Carey", "Whitney Houston", "Celine Dion"], correct: 0 },
+        { question: "What does BPM stand for in music?", answers: ["Beats Per Minute", "Bass Per Measure", "Bar Per Movement", "Beat Per Melody"], correct: 0 },
+        { question: "Which classical composer was deaf?", answers: ["Beethoven", "Mozart", "Bach", "Chopin"], correct: 0 },
+        { question: "What is the national instrument of Scotland?", answers: ["Bagpipes", "Fiddle", "Harp", "Accordion"], correct: 0 }
+    ],
+    animals: [
+        { question: "What is the fastest land animal?", answers: ["Cheetah", "Lion", "Gazelle", "Greyhound"], correct: 0 },
+        { question: "How many hearts does an octopus have?", answers: ["3", "2", "4", "1"], correct: 0 },
+        { question: "What is the largest mammal in the world?", answers: ["Blue whale", "African elephant", "Giraffe", "Polar bear"], correct: 0 },
+        { question: "Which animal never sleeps?", answers: ["Bullfrog", "Dolphin", "Shark", "Giraffe"], correct: 0 },
+        { question: "What is a group of lions called?", answers: ["A pride", "A pack", "A herd", "A flock"], correct: 0 },
+        { question: "How long is an elephant pregnant?", answers: ["22 months", "12 months", "18 months", "9 months"], correct: 0 },
+        { question: "Which bird can fly backwards?", answers: ["Hummingbird", "Woodpecker", "Kingfisher", "Swallow"], correct: 0 },
+        { question: "What is the only mammal that can fly?", answers: ["Bat", "Flying squirrel", "Sugar glider", "Flying lemur"], correct: 0 },
+        { question: "How many legs does a spider have?", answers: ["8", "6", "10", "12"], correct: 0 },
+        { question: "What is the tallest animal in the world?", answers: ["Giraffe", "Elephant", "Ostrich", "Camel"], correct: 0 },
+        { question: "Which animal has the longest lifespan?", answers: ["Greenland shark", "Bowhead whale", "Giant tortoise", "Ocean quahog"], correct: 0 },
+        { question: "What color is a polar bear's skin?", answers: ["Black", "White", "Pink", "Gray"], correct: 0 },
+        { question: "How many species of penguin are there?", answers: ["18", "12", "25", "30"], correct: 0 },
+        { question: "What is the most venomous creature in the world?", answers: ["Box jellyfish", "Inland taipan", "Blue-ringed octopus", "Cone snail"], correct: 0 },
+        { question: "Which animal can change its color?", answers: ["Chameleon", "Frog", "Lizard", "Snake"], correct: 0 }
+    ],
+    technology: [
+        { question: "Who is considered the father of computers?", answers: ["Charles Babbage", "Alan Turing", "Bill Gates", "Steve Jobs"], correct: 0 },
+        { question: "What does HTTP stand for?", answers: ["HyperText Transfer Protocol", "High Transfer Text Protocol", "HyperText Transmission Process", "High Tech Transfer Protocol"], correct: 0 },
+        { question: "In what year was the first iPhone released?", answers: ["2007", "2005", "2008", "2006"], correct: 0 },
+        { question: "What does CPU stand for?", answers: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Computer Processing Unit"], correct: 0 },
+        { question: "Who founded Microsoft?", answers: ["Bill Gates and Paul Allen", "Steve Jobs and Steve Wozniak", "Larry Page and Sergey Brin", "Mark Zuckerberg"], correct: 0 },
+        { question: "What does RAM stand for?", answers: ["Random Access Memory", "Read Access Memory", "Rapid Access Module", "Random Application Memory"], correct: 0 },
+        { question: "Which company developed the Android operating system?", answers: ["Google", "Apple", "Microsoft", "Samsung"], correct: 0 },
+        { question: "What is the name of the first computer virus?", answers: ["Creeper", "ILOVEYOU", "Melissa", "Morris Worm"], correct: 0 },
+        { question: "What does USB stand for?", answers: ["Universal Serial Bus", "United System Bus", "Universal System Board", "Unified Serial Board"], correct: 0 },
+        { question: "Who invented the World Wide Web?", answers: ["Tim Berners-Lee", "Bill Gates", "Steve Jobs", "Mark Zuckerberg"], correct: 0 },
+        { question: "What year was Facebook founded?", answers: ["2004", "2005", "2003", "2006"], correct: 0 },
+        { question: "What does AI stand for?", answers: ["Artificial Intelligence", "Automated Intelligence", "Advanced Interface", "Automated Interface"], correct: 0 },
+        { question: "Which programming language is known as the 'language of the web'?", answers: ["JavaScript", "Python", "Java", "C++"], correct: 0 },
+        { question: "What is the smallest unit of data in a computer?", answers: ["Bit", "Byte", "Kilobyte", "Megabyte"], correct: 0 },
+        { question: "What does VPN stand for?", answers: ["Virtual Private Network", "Virtual Public Network", "Verified Private Network", "Visual Private Network"], correct: 0 }
+    ],
+    food: [
+        { question: "What is the main ingredient in guacamole?", answers: ["Avocado", "Tomato", "Lime", "Onion"], correct: 0 },
+        { question: "Which country is the origin of pizza?", answers: ["Italy", "Greece", "France", "Spain"], correct: 0 },
+        { question: "What is the most expensive spice in the world?", answers: ["Saffron", "Vanilla", "Cardamom", "Cinnamon"], correct: 0 },
+        { question: "What type of pasta is shaped like little ears?", answers: ["Orecchiette", "Penne", "Farfalle", "Rigatoni"], correct: 0 },
+        { question: "Which fruit has seeds on the outside?", answers: ["Strawberry", "Raspberry", "Blackberry", "Blueberry"], correct: 0 },
+        { question: "What is the main ingredient in hummus?", answers: ["Chickpeas", "Lentils", "Black beans", "Kidney beans"], correct: 0 },
+        { question: "Which country invented ice cream?", answers: ["China", "Italy", "France", "United States"], correct: 0 },
+        { question: "What is the hottest chili pepper in the world?", answers: ["Carolina Reaper", "Ghost Pepper", "Habanero", "Scotch Bonnet"], correct: 0 },
+        { question: "What does 'al dente' mean in cooking?", answers: ["To the tooth (firm)", "Very soft", "Overcooked", "Raw"], correct: 0 },
+        { question: "Which nut is used to make marzipan?", answers: ["Almond", "Walnut", "Cashew", "Pistachio"], correct: 0 },
+        { question: "What is the main ingredient in traditional Japanese miso soup?", answers: ["Soybean paste", "Fish stock", "Seaweed", "Tofu"], correct: 0 },
+        { question: "Which country is the largest producer of coffee?", answers: ["Brazil", "Colombia", "Vietnam", "Ethiopia"], correct: 0 },
+        { question: "What is the French term for 'put in place' (prep work)?", answers: ["Mise en place", "Sous vide", "À la carte", "Bon appétit"], correct: 0 },
+        { question: "Which cheese is traditionally used in Greek salad?", answers: ["Feta", "Mozzarella", "Cheddar", "Gouda"], correct: 0 },
+        { question: "What is the main ingredient in a traditional Caesar salad dressing?", answers: ["Anchovies", "Tuna", "Salmon", "Sardines"], correct: 0 }
+    ],
+    art: [
+        { question: "Who painted the Mona Lisa?", answers: ["Leonardo da Vinci", "Michelangelo", "Raphael", "Donatello"], correct: 0 },
+        { question: "What art movement is Salvador Dalí associated with?", answers: ["Surrealism", "Cubism", "Impressionism", "Expressionism"], correct: 0 },
+        { question: "Which artist cut off his own ear?", answers: ["Vincent van Gogh", "Pablo Picasso", "Claude Monet", "Paul Gauguin"], correct: 0 },
+        { question: "What is the art of beautiful handwriting called?", answers: ["Calligraphy", "Typography", "Lithography", "Cartography"], correct: 0 },
+        { question: "Who painted 'The Starry Night'?", answers: ["Vincent van Gogh", "Claude Monet", "Paul Cézanne", "Edgar Degas"], correct: 0 },
+        { question: "What does 'Renaissance' mean?", answers: ["Rebirth", "Revolution", "Reformation", "Renewal"], correct: 0 },
+        { question: "Which artist is famous for painting soup cans?", answers: ["Andy Warhol", "Roy Lichtenstein", "Jackson Pollock", "Keith Haring"], correct: 0 },
+        { question: "What is the primary color that cannot be made by mixing others?", answers: ["Red, blue, yellow", "Red, green, blue", "Orange, purple, green", "Black, white, gray"], correct: 0 },
+        { question: "Who sculpted 'David'?", answers: ["Michelangelo", "Donatello", "Bernini", "Rodin"], correct: 0 },
+        { question: "What is a fresco?", answers: ["Painting on wet plaster", "Painting on canvas", "Sculpture in marble", "Mosaic art"], correct: 0 },
+        { question: "Which museum houses the Mona Lisa?", answers: ["The Louvre", "The Uffizi", "The Prado", "The Met"], correct: 0 },
+        { question: "What art style uses small dots of color?", answers: ["Pointillism", "Impressionism", "Cubism", "Fauvism"], correct: 0 },
+        { question: "Who painted 'The Persistence of Memory' with melting clocks?", answers: ["Salvador Dalí", "René Magritte", "Max Ernst", "Joan Miró"], correct: 0 },
+        { question: "What is chiaroscuro?", answers: ["Light and shadow contrast", "Color blending", "Perspective technique", "Texture application"], correct: 0 },
+        { question: "Which artist is known for his Blue Period?", answers: ["Pablo Picasso", "Henri Matisse", "Paul Klee", "Wassily Kandinsky"], correct: 0 }
+    ],
+    mythology: [
+        { question: "Who is the king of the Greek gods?", answers: ["Zeus", "Poseidon", "Hades", "Apollo"], correct: 0 },
+        { question: "What is Thor's hammer called?", answers: ["Mjolnir", "Gungnir", "Gram", "Tyrfing"], correct: 0 },
+        { question: "Who is the Egyptian god of the dead?", answers: ["Anubis", "Osiris", "Ra", "Horus"], correct: 0 },
+        { question: "What creature is half-man, half-bull?", answers: ["Minotaur", "Centaur", "Satyr", "Chimera"], correct: 0 },
+        { question: "Who is the Greek goddess of wisdom?", answers: ["Athena", "Hera", "Artemis", "Aphrodite"], correct: 0 },
+        { question: "What is the Norse end of the world called?", answers: ["Ragnarök", "Valhalla", "Asgard", "Midgard"], correct: 0 },
+        { question: "Who flew too close to the sun?", answers: ["Icarus", "Daedalus", "Perseus", "Theseus"], correct: 0 },
+        { question: "What is a three-headed dog guarding the underworld?", answers: ["Cerberus", "Orthrus", "Chimera", "Hydra"], correct: 0 },
+        { question: "Who is the Roman god of war?", answers: ["Mars", "Jupiter", "Neptune", "Mercury"], correct: 0 },
+        { question: "What did Pandora release from her box?", answers: ["All evils", "Hope only", "Diseases", "Spirits"], correct: 0 },
+        { question: "Who is the Greek god of the sea?", answers: ["Poseidon", "Zeus", "Hades", "Apollo"], correct: 0 },
+        { question: "What creature has the head of a lion, body of a goat, and tail of a serpent?", answers: ["Chimera", "Griffin", "Manticore", "Sphinx"], correct: 0 },
+        { question: "Who is the Norse god of mischief?", answers: ["Loki", "Thor", "Odin", "Freya"], correct: 0 },
+        { question: "What did King Midas turn to gold?", answers: ["Everything he touched", "Only coins", "Only food", "Only people"], correct: 0 },
+        { question: "Who is the Greek hero who killed Medusa?", answers: ["Perseus", "Hercules", "Theseus", "Odysseus"], correct: 0 }
+    ],
+    videogames: [
+        { question: "What year was the first Super Mario Bros. released?", answers: ["1985", "1983", "1987", "1990"], correct: 0 },
+        { question: "Which game features the character Master Chief?", answers: ["Halo", "Destiny", "Call of Duty", "Titanfall"], correct: 0 },
+        { question: "What is the best-selling video game of all time?", answers: ["Minecraft", "Tetris", "GTA V", "Wii Sports"], correct: 0 },
+        { question: "Who is the main protagonist in The Legend of Zelda?", answers: ["Link", "Zelda", "Ganon", "Epona"], correct: 0 },
+        { question: "What company created Pokémon?", answers: ["Game Freak", "Nintendo", "Creatures Inc.", "The Pokémon Company"], correct: 0 },
+        { question: "In which game do you play as a plumber?", answers: ["Super Mario", "Sonic", "Crash Bandicoot", "Spyro"], correct: 0 },
+        { question: "What is the currency in Fortnite called?", answers: ["V-Bucks", "Coins", "Credits", "Points"], correct: 0 },
+        { question: "Which game features a battle royale mode called 'Warzone'?", answers: ["Call of Duty", "Battlefield", "Apex Legends", "PUBG"], correct: 0 },
+        { question: "What is Mario's brother's name?", answers: ["Luigi", "Wario", "Waluigi", "Yoshi"], correct: 0 },
+        { question: "Which game series features the Umbrella Corporation?", answers: ["Resident Evil", "Silent Hill", "Dead Space", "The Last of Us"], correct: 0 },
+        { question: "What is the name of the princess in Super Mario?", answers: ["Peach", "Daisy", "Rosalina", "Pauline"], correct: 0 },
+        { question: "Which game popularized the battle royale genre?", answers: ["PlayerUnknown's Battlegrounds", "Fortnite", "Apex Legends", "H1Z1"], correct: 0 },
+        { question: "What is the main character's name in The Witcher series?", answers: ["Geralt", "Ciri", "Yennefer", "Vesemir"], correct: 0 },
+        { question: "Which company developed the PlayStation?", answers: ["Sony", "Microsoft", "Nintendo", "Sega"], correct: 0 },
+        { question: "What is the highest level in Pac-Man?", answers: ["256", "100", "500", "999"], correct: 0 }
+    ],
+    literature: [
+        { question: "Who wrote 'Romeo and Juliet'?", answers: ["William Shakespeare", "Charles Dickens", "Jane Austen", "Mark Twain"], correct: 0 },
+        { question: "What is the first book in the Harry Potter series?", answers: ["Philosopher's Stone", "Chamber of Secrets", "Prisoner of Azkaban", "Goblet of Fire"], correct: 0 },
+        { question: "Who wrote '1984'?", answers: ["George Orwell", "Aldous Huxley", "Ray Bradbury", "H.G. Wells"], correct: 0 },
+        { question: "What is the longest novel ever written?", answers: ["In Search of Lost Time", "War and Peace", "Les Misérables", "Atlas Shrugged"], correct: 0 },
+        { question: "Who wrote 'Pride and Prejudice'?", answers: ["Jane Austen", "Charlotte Brontë", "Emily Brontë", "George Eliot"], correct: 0 },
+        { question: "What is the name of Sherlock Holmes' assistant?", answers: ["Dr. Watson", "Inspector Lestrade", "Mycroft Holmes", "Mrs. Hudson"], correct: 0 },
+        { question: "Who wrote 'The Great Gatsby'?", answers: ["F. Scott Fitzgerald", "Ernest Hemingway", "John Steinbeck", "William Faulkner"], correct: 0 },
+        { question: "What is the first line of 'A Tale of Two Cities'?", answers: ["It was the best of times", "Call me Ishmael", "It is a truth universally acknowledged", "Happy families are all alike"], correct: 0 },
+        { question: "Who wrote 'To Kill a Mockingbird'?", answers: ["Harper Lee", "Truman Capote", "Carson McCullers", "Flannery O'Connor"], correct: 0 },
+        { question: "What is the name of the hobbit in 'The Lord of the Rings'?", answers: ["Frodo", "Bilbo", "Sam", "Merry"], correct: 0 },
+        { question: "Who wrote 'Moby Dick'?", answers: ["Herman Melville", "Nathaniel Hawthorne", "Edgar Allan Poe", "Washington Irving"], correct: 0 },
+        { question: "What is the pen name of Samuel Clemens?", answers: ["Mark Twain", "O. Henry", "Lewis Carroll", "George Eliot"], correct: 0 },
+        { question: "Who wrote 'The Catcher in the Rye'?", answers: ["J.D. Salinger", "Jack Kerouac", "Allen Ginsberg", "William S. Burroughs"], correct: 0 },
+        { question: "What is Dante's epic poem about hell called?", answers: ["Inferno", "Purgatorio", "Paradiso", "Divine Comedy"], correct: 0 },
+        { question: "Who wrote 'Frankenstein'?", answers: ["Mary Shelley", "Bram Stoker", "Edgar Allan Poe", "H.P. Lovecraft"], correct: 0 }
+    ],
+    nature: [
+        { question: "What is the largest rainforest in the world?", answers: ["Amazon", "Congo", "Daintree", "Borneo"], correct: 0 },
+        { question: "What gas do plants release during photosynthesis?", answers: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], correct: 0 },
+        { question: "What is the study of plants called?", answers: ["Botany", "Zoology", "Ecology", "Biology"], correct: 0 },
+        { question: "How many layers does a rainforest have?", answers: ["4", "3", "5", "6"], correct: 0 },
+        { question: "What is the tallest tree species in the world?", answers: ["Coast redwood", "Giant sequoia", "Douglas fir", "Eucalyptus"], correct: 0 },
+        { question: "What percentage of Earth's surface is covered by water?", answers: ["71%", "65%", "80%", "60%"], correct: 0 },
+        { question: "What is the process by which water moves through plants?", answers: ["Transpiration", "Evaporation", "Condensation", "Precipitation"], correct: 0 },
+        { question: "Which biome has permafrost?", answers: ["Tundra", "Taiga", "Desert", "Grassland"], correct: 0 },
+        { question: "What is the largest flower in the world?", answers: ["Rafflesia arnoldii", "Titan arum", "Sunflower", "Lotus"], correct: 0 },
+        { question: "What causes the Northern Lights?", answers: ["Solar particles hitting atmosphere", "Reflection of ice", "Moon's magnetic field", "Volcanic activity"], correct: 0 },
+        { question: "How long does it take for sunlight to reach Earth?", answers: ["8 minutes", "1 hour", "1 second", "1 day"], correct: 0 },
+        { question: "What is the most common element in Earth's atmosphere?", answers: ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"], correct: 0 },
+        { question: "What type of rock is formed from cooled lava?", answers: ["Igneous", "Sedimentary", "Metamorphic", "Limestone"], correct: 0 },
+        { question: "What is the fastest growing plant?", answers: ["Bamboo", "Kudzu", "Water hyacinth", "Duckweed"], correct: 0 },
+        { question: "What is the term for animals that are active at night?", answers: ["Nocturnal", "Diurnal", "Crepuscular", "Cathemeral"], correct: 0 }
+    ],
+    biology: [
+        { question: "What is the basic unit of life?", answers: ["Cell", "Atom", "Molecule", "Tissue"], correct: 0 },
+        { question: "What process do plants use to make food?", answers: ["Photosynthesis", "Respiration", "Fermentation", "Digestion"], correct: 0 },
+        { question: "What is DNA short for?", answers: ["Deoxyribonucleic acid", "Diribonucleic acid", "Deoxyribose acid", "Dinitrogenous acid"], correct: 0 },
+        { question: "How many chromosomes do humans have in each cell?", answers: ["46", "23", "48", "44"], correct: 0 },
+        { question: "What is the process of cell division called?", answers: ["Mitosis", "Meiosis", "Osmosis", "Diffusion"], correct: 0 },
+        { question: "What organelle is known as the powerhouse of the cell?", answers: ["Mitochondria", "Nucleus", "Ribosome", "Chloroplast"], correct: 0 },
+        { question: "What is the study of heredity called?", answers: ["Genetics", "Ecology", "Zoology", "Botany"], correct: 0 },
+        { question: "What type of blood cells fight infection?", answers: ["White blood cells", "Red blood cells", "Platelets", "Plasma cells"], correct: 0 },
+        { question: "What is the largest organ in the human body?", answers: ["Skin", "Liver", "Brain", "Heart"], correct: 0 },
+        { question: "What is the green pigment in plants called?", answers: ["Chlorophyll", "Carotene", "Xanthophyll", "Anthocyanin"], correct: 0 },
+        { question: "What is the scientific name for humans?", answers: ["Homo sapiens", "Homo erectus", "Homo habilis", "Homo neanderthalensis"], correct: 0 },
+        { question: "What is the process by which organisms change over time?", answers: ["Evolution", "Mutation", "Adaptation", "Selection"], correct: 0 },
+        { question: "What is the study of plants called?", answers: ["Botany", "Zoology", "Ecology", "Mycology"], correct: 0 },
+        { question: "What is the molecule that carries genetic information?", answers: ["DNA", "RNA", "Protein", "Lipid"], correct: 0 },
+        { question: "What is the term for organisms that make their own food?", answers: ["Autotrophs", "Heterotrophs", "Decomposers", "Consumers"], correct: 0 }
+    ],
+    anatomy: [
+        { question: "What is the largest bone in the human body?", answers: ["Femur", "Tibia", "Humerus", "Fibula"], correct: 0 },
+        { question: "How many bones are in the adult human body?", answers: ["206", "208", "204", "210"], correct: 0 },
+        { question: "What is the smallest bone in the human body?", answers: ["Stapes (in the ear)", "Patella", "Phalanges", "Clavicle"], correct: 0 },
+        { question: "What organ pumps blood through the body?", answers: ["Heart", "Liver", "Lungs", "Kidneys"], correct: 0 },
+        { question: "How many chambers does the human heart have?", answers: ["4", "2", "3", "5"], correct: 0 },
+        { question: "What is the largest muscle in the human body?", answers: ["Gluteus maximus", "Quadriceps", "Biceps", "Deltoid"], correct: 0 },
+        { question: "What is the main function of red blood cells?", answers: ["Carry oxygen", "Fight infection", "Clot blood", "Digest food"], correct: 0 },
+        { question: "What is the largest internal organ?", answers: ["Liver", "Brain", "Heart", "Stomach"], correct: 0 },
+        { question: "How many pairs of ribs do humans have?", answers: ["12", "10", "14", "11"], correct: 0 },
+        { question: "What is the colored part of the eye called?", answers: ["Iris", "Pupil", "Retina", "Cornea"], correct: 0 },
+        { question: "What connects muscles to bones?", answers: ["Tendons", "Ligaments", "Cartilage", "Nerves"], correct: 0 },
+        { question: "What is the longest muscle in the human body?", answers: ["Sartorius", "Quadriceps", "Hamstring", "Gastrocnemius"], correct: 0 },
+        { question: "What part of the brain controls balance?", answers: ["Cerebellum", "Cerebrum", "Medulla", "Hypothalamus"], correct: 0 },
+        { question: "How many vertebrae are in the human spine?", answers: ["33", "30", "35", "28"], correct: 0 },
+        { question: "What is the medical term for the kneecap?", answers: ["Patella", "Femur", "Tibia", "Fibula"], correct: 0 }
+    ],
+    books: [
+        { question: "Who wrote '1984'?", answers: ["George Orwell", "Aldous Huxley", "Ray Bradbury", "Kurt Vonnegut"], correct: 0 },
+        { question: "What is the first book in the Harry Potter series?", answers: ["Philosopher's Stone", "Chamber of Secrets", "Prisoner of Azkaban", "Goblet of Fire"], correct: 0 },
+        { question: "Who wrote 'Pride and Prejudice'?", answers: ["Jane Austen", "Charlotte Brontë", "Emily Brontë", "George Eliot"], correct: 0 },
+        { question: "What is the name of the main hobbit in 'The Lord of the Rings'?", answers: ["Frodo Baggins", "Bilbo Baggins", "Samwise Gamgee", "Peregrin Took"], correct: 0 },
+        { question: "Who wrote 'To Kill a Mockingbird'?", answers: ["Harper Lee", "Truman Capote", "William Faulkner", "John Steinbeck"], correct: 0 },
+        { question: "What is the name of the whale in 'Moby Dick'?", answers: ["Moby Dick", "The White Whale", "Leviathan", "Ahab"], correct: 0 },
+        { question: "Who wrote 'The Great Gatsby'?", answers: ["F. Scott Fitzgerald", "Ernest Hemingway", "John Dos Passos", "Sinclair Lewis"], correct: 0 },
+        { question: "What dystopian novel features 'Big Brother'?", answers: ["1984", "Brave New World", "Fahrenheit 451", "The Handmaid's Tale"], correct: 0 },
+        { question: "Who wrote the 'Sherlock Holmes' series?", answers: ["Arthur Conan Doyle", "Agatha Christie", "Edgar Allan Poe", "G.K. Chesterton"], correct: 0 },
+        { question: "What is the first book of 'The Chronicles of Narnia'?", answers: ["The Lion, the Witch and the Wardrobe", "Prince Caspian", "The Magician's Nephew", "The Voyage of the Dawn Treader"], correct: 0 },
+        { question: "Who wrote 'The Catcher in the Rye'?", answers: ["J.D. Salinger", "Jack Kerouac", "Allen Ginsberg", "William S. Burroughs"], correct: 0 },
+        { question: "What book begins with 'Call me Ishmael'?", answers: ["Moby Dick", "The Old Man and the Sea", "Treasure Island", "Robinson Crusoe"], correct: 0 },
+        { question: "Who wrote 'Frankenstein'?", answers: ["Mary Shelley", "Bram Stoker", "Edgar Allan Poe", "H.P. Lovecraft"], correct: 0 },
+        { question: "What is the name of Don Quixote's horse?", answers: ["Rocinante", "Sancho", "Dulcinea", "Pegasus"], correct: 0 },
+        { question: "Who wrote 'The Odyssey'?", answers: ["Homer", "Virgil", "Sophocles", "Euripides"], correct: 0 }
+    ],
+    engineering: [
+        { question: "What is the tallest building in the world?", answers: ["Burj Khalifa", "Shanghai Tower", "Makkah Royal Clock Tower", "One World Trade Center"], correct: 0 },
+        { question: "What type of bridge is the Golden Gate Bridge?", answers: ["Suspension", "Arch", "Cable-stayed", "Truss"], correct: 0 },
+        { question: "Who is considered the father of modern engineering?", answers: ["Leonardo da Vinci", "Archimedes", "Nikola Tesla", "Thomas Edison"], correct: 0 },
+        { question: "What does CAD stand for in engineering?", answers: ["Computer-Aided Design", "Computer-Aided Development", "Central Automated Design", "Calculated Automated Design"], correct: 0 },
+        { question: "What is the strongest shape in engineering?", answers: ["Triangle", "Square", "Circle", "Hexagon"], correct: 0 },
+        { question: "What is the Hoover Dam primarily used for?", answers: ["Hydroelectric power", "Flood control", "Water storage", "Recreation"], correct: 0 },
+        { question: "What material is the Eiffel Tower made of?", answers: ["Iron", "Steel", "Bronze", "Aluminum"], correct: 0 },
+        { question: "What does GPS stand for?", answers: ["Global Positioning System", "General Positioning System", "Global Position Satellite", "Geographic Positioning System"], correct: 0 },
+        { question: "What is the study of fluids in motion called?", answers: ["Fluid dynamics", "Thermodynamics", "Kinematics", "Statics"], correct: 0 },
+        { question: "What is the SI unit of force?", answers: ["Newton", "Joule", "Watt", "Pascal"], correct: 0 },
+        { question: "What type of engineer designs buildings?", answers: ["Civil engineer", "Mechanical engineer", "Electrical engineer", "Chemical engineer"], correct: 0 },
+        { question: "What is the process of joining metals using heat?", answers: ["Welding", "Soldering", "Brazing", "Forging"], correct: 0 },
+        { question: "What is the term for the ratio of output to input?", answers: ["Efficiency", "Power", "Work", "Energy"], correct: 0 },
+        { question: "What is the longest tunnel in the world?", answers: ["Gotthard Base Tunnel", "Channel Tunnel", "Seikan Tunnel", "Lærdal Tunnel"], correct: 0 },
+        { question: "What does LED stand for?", answers: ["Light Emitting Diode", "Light Energy Device", "Luminous Electrical Diode", "Light Emission Display"], correct: 0 }
+    ],
+    chemistry: [
+        { question: "What is the chemical symbol for gold?", answers: ["Au", "Ag", "Fe", "Cu"], correct: 0 },
+        { question: "What is the pH of pure water?", answers: ["7", "0", "14", "10"], correct: 0 },
+        { question: "What is the most abundant gas in Earth's atmosphere?", answers: ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"], correct: 0 },
+        { question: "What is the atomic number of carbon?", answers: ["6", "12", "8", "14"], correct: 0 },
+        { question: "What is H2O commonly known as?", answers: ["Water", "Hydrogen peroxide", "Hydrochloric acid", "Hydroxide"], correct: 0 },
+        { question: "What is the lightest element?", answers: ["Hydrogen", "Helium", "Lithium", "Beryllium"], correct: 0 },
+        { question: "What type of bond involves sharing electrons?", answers: ["Covalent", "Ionic", "Metallic", "Hydrogen"], correct: 0 },
+        { question: "What is the chemical formula for table salt?", answers: ["NaCl", "KCl", "CaCl2", "MgCl2"], correct: 0 },
+        { question: "What is the study of carbon compounds called?", answers: ["Organic chemistry", "Inorganic chemistry", "Physical chemistry", "Analytical chemistry"], correct: 0 },
+        { question: "What is the noble gas with atomic number 10?", answers: ["Neon", "Argon", "Helium", "Krypton"], correct: 0 },
+        { question: "What is the process of a solid turning directly into a gas?", answers: ["Sublimation", "Evaporation", "Condensation", "Deposition"], correct: 0 },
+        { question: "What is the chemical symbol for sodium?", answers: ["Na", "S", "So", "Sd"], correct: 0 },
+        { question: "What is the most electronegative element?", answers: ["Fluorine", "Oxygen", "Chlorine", "Nitrogen"], correct: 0 },
+        { question: "What is Avogadro's number approximately?", answers: ["6.022 × 10²³", "3.14 × 10²³", "9.81 × 10²³", "1.60 × 10²³"], correct: 0 },
+        { question: "What is the chemical formula for methane?", answers: ["CH4", "C2H6", "C3H8", "C4H10"], correct: 0 }
+    ],
+    physics: [
+        { question: "What is the speed of light in a vacuum?", answers: ["299,792,458 m/s", "300,000,000 m/s", "186,000 miles/s", "150,000,000 m/s"], correct: 0 },
+        { question: "Who developed the theory of relativity?", answers: ["Albert Einstein", "Isaac Newton", "Niels Bohr", "Stephen Hawking"], correct: 0 },
+        { question: "What is the SI unit of energy?", answers: ["Joule", "Watt", "Newton", "Pascal"], correct: 0 },
+        { question: "What is Newton's first law of motion?", answers: ["Law of inertia", "F=ma", "Action-reaction", "Law of gravitation"], correct: 0 },
+        { question: "What is the acceleration due to gravity on Earth?", answers: ["9.8 m/s²", "10 m/s²", "8.9 m/s²", "11 m/s²"], correct: 0 },
+        { question: "What is the smallest unit of matter?", answers: ["Atom", "Molecule", "Electron", "Quark"], correct: 0 },
+        { question: "What type of wave is light?", answers: ["Electromagnetic", "Mechanical", "Longitudinal", "Transverse"], correct: 0 },
+        { question: "What is the formula for kinetic energy?", answers: ["½mv²", "mgh", "mc²", "Fd"], correct: 0 },
+        { question: "What is absolute zero in Celsius?", answers: ["-273.15°C", "-459.67°C", "0°C", "-100°C"], correct: 0 },
+        { question: "What is the unit of electrical resistance?", answers: ["Ohm", "Volt", "Ampere", "Watt"], correct: 0 },
+        { question: "What is the bending of light called?", answers: ["Refraction", "Reflection", "Diffraction", "Dispersion"], correct: 0 },
+        { question: "What particle has no electric charge?", answers: ["Neutron", "Proton", "Electron", "Positron"], correct: 0 },
+        { question: "What is the law of conservation of energy?", answers: ["Energy cannot be created or destroyed", "Energy equals mass times speed of light squared", "Force equals mass times acceleration", "Every action has an equal and opposite reaction"], correct: 0 },
+        { question: "What is the unit of frequency?", answers: ["Hertz", "Decibel", "Watt", "Joule"], correct: 0 },
+        { question: "What is wave-particle duality?", answers: ["Light behaves as both wave and particle", "Quantum entanglement", "Superposition", "Uncertainty principle"], correct: 0 }
+    ],
+    mathematics: [
+        { question: "What is the value of pi (π) to two decimal places?", answers: ["3.14", "3.16", "3.12", "3.18"], correct: 0 },
+        { question: "What is the square root of 144?", answers: ["12", "14", "10", "16"], correct: 0 },
+        { question: "What is 7 × 8?", answers: ["56", "54", "58", "52"], correct: 0 },
+        { question: "What is the sum of angles in a triangle?", answers: ["180°", "360°", "90°", "270°"], correct: 0 },
+        { question: "What is the Pythagorean theorem?", answers: ["a² + b² = c²", "a + b = c", "a² - b² = c²", "ab = c"], correct: 0 },
+        { question: "What is 25% of 200?", answers: ["50", "25", "75", "100"], correct: 0 },
+        { question: "What is the next prime number after 7?", answers: ["11", "9", "13", "10"], correct: 0 },
+        { question: "What is the area of a circle with radius 5?", answers: ["25π", "10π", "5π", "50π"], correct: 0 },
+        { question: "What is the derivative of x²?", answers: ["2x", "x", "x²", "2"], correct: 0 },
+        { question: "What is 0! (zero factorial)?", answers: ["1", "0", "Undefined", "Infinity"], correct: 0 },
+        { question: "What is the slope-intercept form of a line?", answers: ["y = mx + b", "ax + by = c", "y - y₁ = m(x - x₁)", "x = my + b"], correct: 0 },
+        { question: "What is the value of e (Euler's number) approximately?", answers: ["2.718", "3.14", "1.618", "2.5"], correct: 0 },
+        { question: "What is the integral of 1/x?", answers: ["ln|x| + C", "x + C", "1/x² + C", "e^x + C"], correct: 0 },
+        { question: "What is a polygon with 8 sides called?", answers: ["Octagon", "Hexagon", "Pentagon", "Decagon"], correct: 0 },
+        { question: "What is the Fibonacci sequence starting number?", answers: ["0, 1", "1, 1", "1, 2", "0, 2"], correct: 0 }
+    ],
+    psychology: [
+        { question: "Who is considered the father of psychoanalysis?", answers: ["Sigmund Freud", "Carl Jung", "B.F. Skinner", "Ivan Pavlov"], correct: 0 },
+        { question: "What is the term for the fear of heights?", answers: ["Acrophobia", "Agoraphobia", "Claustrophobia", "Arachnophobia"], correct: 0 },
+        { question: "What part of the brain controls emotions?", answers: ["Limbic system", "Cerebellum", "Frontal lobe", "Occipital lobe"], correct: 0 },
+        { question: "What is Pavlov's dog experiment an example of?", answers: ["Classical conditioning", "Operant conditioning", "Observational learning", "Cognitive learning"], correct: 0 },
+        { question: "What are the five stages of grief according to Kübler-Ross?", answers: ["Denial, Anger, Bargaining, Depression, Acceptance", "Shock, Denial, Anger, Acceptance, Hope", "Fear, Anger, Sadness, Acceptance, Peace", "Denial, Fear, Bargaining, Sadness, Acceptance"], correct: 0 },
+        { question: "What is the term for short-term memory capacity?", answers: ["7 ± 2 items", "5 ± 2 items", "9 ± 2 items", "10 ± 2 items"], correct: 0 },
+        { question: "What is the Rorschach test used for?", answers: ["Personality assessment", "Intelligence testing", "Memory testing", "Aptitude testing"], correct: 0 },
+        { question: "What is cognitive dissonance?", answers: ["Mental discomfort from conflicting beliefs", "Memory loss", "Split personality", "Anxiety disorder"], correct: 0 },
+        { question: "Who developed the hierarchy of needs?", answers: ["Abraham Maslow", "Carl Rogers", "Erik Erikson", "Jean Piaget"], correct: 0 },
+        { question: "What is the term for false memories?", answers: ["Confabulation", "Amnesia", "Déjà vu", "Hallucination"], correct: 0 },
+        { question: "What is the fight-or-flight response?", answers: ["Stress response to threats", "Learning mechanism", "Memory formation", "Sleep cycle"], correct: 0 },
+        { question: "What is neuroplasticity?", answers: ["Brain's ability to reorganize itself", "Brain damage", "Memory formation", "Neural transmission"], correct: 0 },
+        { question: "What is the placebo effect?", answers: ["Improvement from belief in treatment", "Drug side effect", "Memory enhancement", "Learning disability"], correct: 0 },
+        { question: "What is the term for the study of how people think?", answers: ["Cognitive psychology", "Behavioral psychology", "Social psychology", "Developmental psychology"], correct: 0 },
+        { question: "What is confirmation bias?", answers: ["Favoring information that confirms beliefs", "Memory distortion", "Learning disability", "Personality disorder"], correct: 0 }
+    ],
+    comics: [
+        { question: "What is Superman's real name?", answers: ["Kal-El", "Clark Kent", "Bruce Wayne", "Peter Parker"], correct: 0 },
+        { question: "What is Batman's butler's name?", answers: ["Alfred Pennyworth", "Jarvis", "Winston", "Geoffrey"], correct: 0 },
+        { question: "What metal is Wolverine's skeleton made of?", answers: ["Adamantium", "Vibranium", "Titanium", "Steel"], correct: 0 },
+        { question: "What is Wonder Woman's home island called?", answers: ["Themyscira", "Atlantis", "Asgard", "Krypton"], correct: 0 },
+        { question: "What is Spider-Man's real name?", answers: ["Peter Parker", "Miles Morales", "Ben Reilly", "Otto Octavius"], correct: 0 },
+        { question: "What is the Joker's real name?", answers: ["Unknown/varies", "Jack Napier", "Arthur Fleck", "Jerome Valeska"], correct: 0 },
+        { question: "What is Captain America's shield made of?", answers: ["Vibranium", "Adamantium", "Titanium", "Steel"], correct: 0 },
+        { question: "What is the Flash's real name (Barry Allen)?", answers: ["Barry Allen", "Wally West", "Jay Garrick", "Bart Allen"], correct: 0 },
+        { question: "What is Thor's hammer called?", answers: ["Mjolnir", "Stormbreaker", "Gungnir", "Jarnbjorn"], correct: 0 },
+        { question: "What city does Batman protect?", answers: ["Gotham City", "Metropolis", "Star City", "Central City"], correct: 0 },
+        { question: "What is the Hulk's alter ego?", answers: ["Bruce Banner", "Tony Stark", "Steve Rogers", "Peter Parker"], correct: 0 },
+        { question: "What is the name of Tony Stark's AI assistant?", answers: ["J.A.R.V.I.S.", "F.R.I.D.A.Y.", "Ultron", "Vision"], correct: 0 },
+        { question: "What is the X-Men's school called?", answers: ["Xavier's School for Gifted Youngsters", "Avengers Academy", "S.H.I.E.L.D. Academy", "Stark Academy"], correct: 0 },
+        { question: "What is Green Lantern's power source?", answers: ["Power ring", "Magic", "Mutation", "Technology"], correct: 0 },
+        { question: "What is Aquaman's home kingdom?", answers: ["Atlantis", "Themyscira", "Asgard", "Wakanda"], correct: 0 }
+    ],
+    tvshows: [
+        { question: "What is the longest-running animated TV show?", answers: ["The Simpsons", "South Park", "Family Guy", "SpongeBob SquarePants"], correct: 0 },
+        { question: "What is the coffee shop called in 'Friends'?", answers: ["Central Perk", "Monk's Cafe", "Luke's Diner", "The Max"], correct: 0 },
+        { question: "What is Walter White's alias in 'Breaking Bad'?", answers: ["Heisenberg", "Scarface", "The Cook", "Mr. White"], correct: 0 },
+        { question: "What is the name of the kingdom in 'Game of Thrones'?", answers: ["Westeros", "Essos", "The Seven Kingdoms", "King's Landing"], correct: 0 },
+        { question: "What is the Upside Down in 'Stranger Things'?", answers: ["Parallel dimension", "Secret lab", "Dream world", "Time portal"], correct: 0 },
+        { question: "What is the name of the paper company in 'The Office'?", answers: ["Dunder Mifflin", "Staples", "Office Depot", "Paper Plus"], correct: 0 },
+        { question: "What is Sheldon's favorite number in 'The Big Bang Theory'?", answers: ["73", "42", "7", "13"], correct: 0 },
+        { question: "What is the name of the bar in 'How I Met Your Mother'?", answers: ["MacLaren's Pub", "Cheers", "Paddy's Pub", "The Regal Beagle"], correct: 0 },
+        { question: "What is the Mandalorian's real name?", answers: ["Din Djarin", "Boba Fett", "Jango Fett", "Cobb Vanth"], correct: 0 },
+        { question: "What is the name of the high school in 'Buffy the Vampire Slayer'?", answers: ["Sunnydale High", "Hellmouth High", "Rosewood High", "Tree Hill High"], correct: 0 },
+        { question: "What is the name of the island in 'Lost'?", answers: ["The Island", "Dharma Island", "Mystery Island", "Oceanic Island"], correct: 0 },
+        { question: "What is the name of the doctor in 'Doctor Who'?", answers: ["The Doctor", "John Smith", "The Master", "The Professor"], correct: 0 },
+        { question: "What is the name of the town in 'Twin Peaks'?", answers: ["Twin Peaks", "Riverdale", "Hawkins", "Sunnydale"], correct: 0 },
+        { question: "What is the name of the spaceship in 'Star Trek'?", answers: ["USS Enterprise", "Millennium Falcon", "Serenity", "Battlestar Galactica"], correct: 0 },
+        { question: "What is the name of the high school in 'Saved by the Bell'?", answers: ["Bayside High", "West Beverly High", "Degrassi", "Rydell High"], correct: 0 }
+    ],
+    astronomy: [
+        { question: "What is the largest planet in our solar system?", answers: ["Jupiter", "Saturn", "Neptune", "Uranus"], correct: 0 },
+        { question: "What is the closest star to Earth?", answers: ["The Sun", "Proxima Centauri", "Alpha Centauri", "Sirius"], correct: 0 },
+        { question: "How many moons does Mars have?", answers: ["2", "1", "3", "0"], correct: 0 },
+        { question: "What is the name of our galaxy?", answers: ["Milky Way", "Andromeda", "Triangulum", "Whirlpool"], correct: 0 },
+        { question: "What is a supernova?", answers: ["Exploding star", "Black hole", "Neutron star", "White dwarf"], correct: 0 },
+        { question: "What is the Great Red Spot on Jupiter?", answers: ["Giant storm", "Volcano", "Ocean", "Mountain"], correct: 0 },
+        { question: "What is the hottest planet in our solar system?", answers: ["Venus", "Mercury", "Mars", "Jupiter"], correct: 0 },
+        { question: "What is a light-year?", answers: ["Distance light travels in a year", "Time for light to reach Earth", "Speed of light", "Age of the universe"], correct: 0 },
+        { question: "What is the name of Saturn's largest moon?", answers: ["Titan", "Europa", "Ganymede", "Io"], correct: 0 },
+        { question: "What is the asteroid belt located between?", answers: ["Mars and Jupiter", "Earth and Mars", "Jupiter and Saturn", "Venus and Earth"], correct: 0 },
+        { question: "What is a pulsar?", answers: ["Rotating neutron star", "Black hole", "Supernova", "White dwarf"], correct: 0 },
+        { question: "What is the Kuiper Belt?", answers: ["Region beyond Neptune", "Asteroid belt", "Comet cloud", "Planetary ring"], correct: 0 },
+        { question: "What is the name of the first human in space?", answers: ["Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin", "John Glenn"], correct: 0 },
+        { question: "What is a nebula?", answers: ["Cloud of gas and dust", "Exploding star", "Black hole", "Planet"], correct: 0 },
+        { question: "What is the coldest place in the solar system?", answers: ["Triton (Neptune's moon)", "Pluto", "Europa", "Titan"], correct: 0 }
+    ],
+    soccer: [
+        { question: "How many players are on a soccer team on the field?", answers: ["11", "10", "9", "12"], correct: 0 },
+        { question: "What is the World Cup trophy called?", answers: ["FIFA World Cup Trophy", "Jules Rimet Trophy", "Golden Ball", "World Cup"], correct: 0 },
+        { question: "Who has won the most Ballon d'Or awards?", answers: ["Lionel Messi", "Cristiano Ronaldo", "Michel Platini", "Johan Cruyff"], correct: 0 },
+        { question: "What country won the first World Cup in 1930?", answers: ["Uruguay", "Brazil", "Argentina", "Italy"], correct: 0 },
+        { question: "What is a hat-trick in soccer?", answers: ["Three goals by one player", "Three assists", "Three saves", "Three yellow cards"], correct: 0 },
+        { question: "What is the maximum length of a soccer field?", answers: ["120 yards", "100 yards", "110 yards", "130 yards"], correct: 0 },
+        { question: "What color card results in ejection?", answers: ["Red", "Yellow", "Blue", "Black"], correct: 0 },
+        { question: "What is the penalty area also called?", answers: ["The box", "The zone", "The circle", "The arc"], correct: 0 },
+        { question: "How long is a standard soccer match?", answers: ["90 minutes", "80 minutes", "100 minutes", "120 minutes"], correct: 0 },
+        { question: "What is it called when the ball goes out on the sideline?", answers: ["Throw-in", "Corner kick", "Goal kick", "Free kick"], correct: 0 },
+        { question: "Which country has won the most World Cups?", answers: ["Brazil", "Germany", "Italy", "Argentina"], correct: 0 },
+        { question: "What is the offside rule?", answers: ["Player ahead of last defender when ball is played", "Player in penalty box", "Player touching ball with hands", "Player arguing with referee"], correct: 0 },
+        { question: "What is a nutmeg in soccer?", answers: ["Kicking ball through opponent's legs", "Header goal", "Bicycle kick", "Penalty kick"], correct: 0 },
+        { question: "What is the diameter of a soccer ball?", answers: ["8.6-8.8 inches", "9-10 inches", "7-8 inches", "10-11 inches"], correct: 0 },
+        { question: "What is the top soccer league in England called?", answers: ["Premier League", "La Liga", "Serie A", "Bundesliga"], correct: 0 }
+    ],
+    basketball: [
+        { question: "How many players are on a basketball team on the court?", answers: ["5", "6", "7", "4"], correct: 0 },
+        { question: "How many points is a free throw worth?", answers: ["1", "2", "3", "0"], correct: 0 },
+        { question: "Who has the most NBA championships as a player?", answers: ["Bill Russell", "Michael Jordan", "LeBron James", "Kobe Bryant"], correct: 0 },
+        { question: "What is the height of an NBA basketball hoop?", answers: ["10 feet", "9 feet", "11 feet", "12 feet"], correct: 0 },
+        { question: "How many quarters are in an NBA game?", answers: ["4", "2", "3", "5"], correct: 0 },
+        { question: "What is a triple-double?", answers: ["Double digits in 3 stat categories", "Three 3-pointers", "Three dunks", "Three steals"], correct: 0 },
+        { question: "What is the NBA's all-time leading scorer?", answers: ["LeBron James", "Kareem Abdul-Jabbar", "Karl Malone", "Kobe Bryant"], correct: 0 },
+        { question: "How long is the shot clock in the NBA?", answers: ["24 seconds", "30 seconds", "20 seconds", "35 seconds"], correct: 0 },
+        { question: "What is an alley-oop?", answers: ["Pass caught in mid-air for dunk/layup", "Three-pointer", "Free throw", "Rebound"], correct: 0 },
+        { question: "How many fouls before a player fouls out in NBA?", answers: ["6", "5", "7", "4"], correct: 0 },
+        { question: "What is the key or paint?", answers: ["Restricted area near basket", "Three-point line", "Half-court line", "Free throw line"], correct: 0 },
+        { question: "Who invented basketball?", answers: ["James Naismith", "Michael Jordan", "Larry Bird", "Magic Johnson"], correct: 0 },
+        { question: "What is a slam dunk?", answers: ["Forcefully putting ball through hoop", "Three-pointer", "Layup", "Hook shot"], correct: 0 },
+        { question: "How many teams are in the NBA?", answers: ["30", "32", "28", "26"], correct: 0 },
+        { question: "What is the distance of the three-point line in NBA?", answers: ["23.75 feet", "22 feet", "25 feet", "20 feet"], correct: 0 }
+    ],
+    baseball: [
+        { question: "How many strikes result in an out?", answers: ["3", "2", "4", "5"], correct: 0 },
+        { question: "How many innings are in a standard baseball game?", answers: ["9", "7", "10", "8"], correct: 0 },
+        { question: "What is a home run?", answers: ["Hit that allows batter to circle all bases", "Hit to outfield", "Strikeout", "Walk"], correct: 0 },
+        { question: "How many players are on a baseball team on the field?", answers: ["9", "10", "8", "11"], correct: 0 },
+        { question: "What is a grand slam?", answers: ["Home run with bases loaded", "Four strikeouts", "Perfect game", "Triple play"], correct: 0 },
+        { question: "What is the distance between bases?", answers: ["90 feet", "80 feet", "100 feet", "85 feet"], correct: 0 },
+        { question: "What is a perfect game?", answers: ["No hits, walks, or errors allowed", "No-hitter", "Shutout", "Complete game"], correct: 0 },
+        { question: "How many balls result in a walk?", answers: ["4", "3", "5", "6"], correct: 0 },
+        { question: "What is the World Series?", answers: ["MLB championship", "All-Star game", "Spring training", "Draft"], correct: 0 },
+        { question: "What is a balk?", answers: ["Illegal pitcher motion", "Foul ball", "Home run", "Strikeout"], correct: 0 },
+        { question: "Who holds the record for most home runs in a career?", answers: ["Barry Bonds", "Hank Aaron", "Babe Ruth", "Alex Rodriguez"], correct: 0 },
+        { question: "What is the designated hitter (DH)?", answers: ["Bats for pitcher", "Pinch runner", "Relief pitcher", "Backup catcher"], correct: 0 },
+        { question: "What is a no-hitter?", answers: ["Pitcher allows no hits", "Perfect game", "Shutout", "Complete game"], correct: 0 },
+        { question: "How many outs are in an inning?", answers: ["6 (3 per team)", "3", "9", "4"], correct: 0 },
+        { question: "What is the strike zone?", answers: ["Area over home plate between knees and chest", "Entire batter's box", "Home plate only", "Pitcher's mound"], correct: 0 }
+    ],
+    anime: [
+        { question: "What is the name of the main character in 'Naruto'?", answers: ["Naruto Uzumaki", "Sasuke Uchiha", "Kakashi Hatake", "Sakura Haruno"], correct: 0 },
+        { question: "What is the currency in 'One Piece' called?", answers: ["Belly", "Yen", "Gold", "Berries"], correct: 0 },
+        { question: "What is a Titan in 'Attack on Titan'?", answers: ["Giant humanoid creature", "Weapon", "City", "Organization"], correct: 0 },
+        { question: "What is the Death Note?", answers: ["Notebook that kills whose name is written", "Diary", "Spellbook", "Contract"], correct: 0 },
+        { question: "What is the main character's name in 'Dragon Ball Z'?", answers: ["Goku", "Vegeta", "Gohan", "Piccolo"], correct: 0 },
+        { question: "What is a Pokémon?", answers: ["Pocket Monster", "Power Monster", "Pokemon", "Pocket Money"], correct: 0 },
+        { question: "What is the name of the school in 'My Hero Academia'?", answers: ["U.A. High School", "Hero Academy", "Plus Ultra School", "Quirk Academy"], correct: 0 },
+        { question: "What is a Stand in 'JoJo's Bizarre Adventure'?", answers: ["Physical manifestation of life energy", "Weapon", "Vehicle", "Organization"], correct: 0 },
+        { question: "What is the main character's goal in 'One Piece'?", answers: ["Become Pirate King", "Find treasure", "Defeat Navy", "Rule the world"], correct: 0 },
+        { question: "What is alchemy in 'Fullmetal Alchemist'?", answers: ["Science of transmutation", "Magic", "Fighting style", "Religion"], correct: 0 },
+        { question: "What is a Quirk in 'My Hero Academia'?", answers: ["Superpower", "Personality trait", "School subject", "Weapon"], correct: 0 },
+        { question: "What is the Survey Corps in 'Attack on Titan'?", answers: ["Military branch that fights Titans", "Government", "School", "City"], correct: 0 },
+        { question: "What is a Shinigami in 'Bleach'?", answers: ["Soul Reaper/Death God", "Demon", "Angel", "Spirit"], correct: 0 },
+        { question: "What is the main character's name in 'Demon Slayer'?", answers: ["Tanjiro Kamado", "Nezuko Kamado", "Zenitsu Agatsuma", "Inosuke Hashibira"], correct: 0 },
+        { question: "What is Studio Ghibli known for?", answers: ["Animated films", "Manga", "Video games", "Live-action films"], correct: 0 }
+    ],
+    popculture: [
+        { question: "What social media platform has a bird logo?", answers: ["Twitter/X", "Facebook", "Instagram", "TikTok"], correct: 0 },
+        { question: "What does 'viral' mean on the internet?", answers: ["Spreads rapidly online", "Computer virus", "Popular video", "Trending topic"], correct: 0 },
+        { question: "What is a meme?", answers: ["Humorous image/video/text spread online", "Video game", "Social media app", "Website"], correct: 0 },
+        { question: "What is TikTok known for?", answers: ["Short-form videos", "Photos", "Long videos", "Music streaming"], correct: 0 },
+        { question: "What does 'FOMO' stand for?", answers: ["Fear Of Missing Out", "Find Out More Online", "Follow On My Own", "Forget Our Main Objective"], correct: 0 },
+        { question: "What is streaming?", answers: ["Watching content online in real-time", "Downloading", "Gaming", "Posting"], correct: 0 },
+        { question: "What is an influencer?", answers: ["Person with large social media following", "Celebrity", "Politician", "Teacher"], correct: 0 },
+        { question: "What does 'going viral' mean?", answers: ["Content spreading rapidly online", "Getting sick", "Computer virus", "Trending"], correct: 0 },
+        { question: "What is a hashtag used for?", answers: ["Categorizing content on social media", "Password", "Username", "Email"], correct: 0 },
+        { question: "What is Netflix?", answers: ["Streaming service", "TV channel", "Movie theater", "Video game"], correct: 0 },
+        { question: "What is a selfie?", answers: ["Self-portrait photo", "Group photo", "Landscape photo", "Professional photo"], correct: 0 },
+        { question: "What does 'DM' stand for on social media?", answers: ["Direct Message", "Daily Message", "Digital Mail", "Download Media"], correct: 0 },
+        { question: "What is YouTube primarily used for?", answers: ["Video sharing", "Music streaming", "Photo sharing", "Gaming"], correct: 0 },
+        { question: "What is a podcast?", answers: ["Digital audio program", "Video show", "Radio station", "Music album"], correct: 0 },
+        { question: "What does 'LOL' stand for?", answers: ["Laugh Out Loud", "Lots Of Love", "Living On Life", "Look Out Loud"], correct: 0 }
+    ],
+    ancient: [
+        { question: "What are the pyramids of Giza?", answers: ["Ancient Egyptian tombs", "Temples", "Palaces", "Fortresses"], correct: 0 },
+        { question: "Who was the first emperor of Rome?", answers: ["Augustus", "Julius Caesar", "Nero", "Caligula"], correct: 0 },
+        { question: "What is the Colosseum?", answers: ["Ancient Roman amphitheater", "Temple", "Palace", "Forum"], correct: 0 },
+        { question: "What was the capital of ancient Egypt?", answers: ["Memphis (later Thebes)", "Cairo", "Alexandria", "Giza"], correct: 0 },
+        { question: "Who was the Greek god of the sea?", answers: ["Poseidon", "Zeus", "Hades", "Apollo"], correct: 0 },
+        { question: "What is the Parthenon?", answers: ["Greek temple to Athena", "Roman forum", "Egyptian pyramid", "Babylonian ziggurat"], correct: 0 },
+        { question: "What was the Trojan Horse?", answers: ["Wooden horse used to enter Troy", "Greek ship", "Roman weapon", "Egyptian chariot"], correct: 0 },
+        { question: "Who was Cleopatra?", answers: ["Last pharaoh of Egypt", "Greek queen", "Roman empress", "Persian princess"], correct: 0 },
+        { question: "What is cuneiform?", answers: ["Ancient writing system", "Building style", "Religion", "Government"], correct: 0 },
+        { question: "What was the Silk Road?", answers: ["Ancient trade route", "Roman road", "Egyptian river", "Greek path"], correct: 0 },
+        { question: "Who was Alexander the Great?", answers: ["Macedonian king and conqueror", "Roman emperor", "Egyptian pharaoh", "Persian king"], correct: 0 },
+        { question: "What is a pharaoh?", answers: ["Ancient Egyptian ruler", "Greek king", "Roman emperor", "Persian shah"], correct: 0 },
+        { question: "What was the Roman Forum?", answers: ["Public square and marketplace", "Temple", "Palace", "Arena"], correct: 0 },
+        { question: "What is hieroglyphics?", answers: ["Ancient Egyptian writing", "Greek alphabet", "Roman numerals", "Cuneiform"], correct: 0 },
+        { question: "What was Pompeii?", answers: ["Roman city buried by volcano", "Greek city", "Egyptian city", "Persian city"], correct: 0 }
+    ],
+    cars: [
+        { question: "What does SUV stand for?", answers: ["Sport Utility Vehicle", "Super Urban Vehicle", "Standard Utility Van", "Special Use Vehicle"], correct: 0 },
+        { question: "What is horsepower?", answers: ["Unit of engine power", "Type of car", "Speed measurement", "Fuel efficiency"], correct: 0 },
+        { question: "What is a hybrid car?", answers: ["Uses gas and electric power", "Only electric", "Only gas", "Diesel only"], correct: 0 },
+        { question: "What does MPG stand for?", answers: ["Miles Per Gallon", "Maximum Power Generated", "Motor Performance Grade", "Miles Per Hour"], correct: 0 },
+        { question: "What is the most expensive car brand?", answers: ["Bugatti", "Ferrari", "Lamborghini", "Rolls-Royce"], correct: 0 },
+        { question: "What is a convertible?", answers: ["Car with retractable roof", "Electric car", "Sports car", "Luxury car"], correct: 0 },
+        { question: "What does ABS stand for in cars?", answers: ["Anti-lock Braking System", "Automatic Brake System", "Advanced Braking System", "All-wheel Brake System"], correct: 0 },
+        { question: "What is a sedan?", answers: ["Car with separate trunk", "Two-door car", "Sports car", "Truck"], correct: 0 },
+        { question: "What is the fastest production car?", answers: ["Bugatti Chiron Super Sport", "Ferrari LaFerrari", "McLaren F1", "Koenigsegg Agera"], correct: 0 },
+        { question: "What does 4WD stand for?", answers: ["Four-Wheel Drive", "Four-Way Drive", "Forward Wheel Drive", "Fast Wheel Drive"], correct: 0 },
+        { question: "What is a turbocharger?", answers: ["Device that increases engine power", "Type of tire", "Brake system", "Steering mechanism"], correct: 0 },
+        { question: "What is the Tesla Model S?", answers: ["Electric luxury sedan", "Gas-powered sports car", "Hybrid SUV", "Electric truck"], correct: 0 },
+        { question: "What does RPM stand for?", answers: ["Revolutions Per Minute", "Rate Per Mile", "Racing Performance Measure", "Rotation Power Motor"], correct: 0 },
+        { question: "What is a coupe?", answers: ["Two-door car", "Four-door car", "Convertible", "SUV"], correct: 0 },
+        { question: "What is the Mustang?", answers: ["Ford sports car", "Chevrolet truck", "Dodge sedan", "Toyota SUV"], correct: 0 }
+    ],
+    philosophy: [
+        { question: "Who wrote 'The Republic'?", answers: ["Plato", "Aristotle", "Socrates", "Descartes"], correct: 0 },
+        { question: "What does 'cogito, ergo sum' mean?", answers: ["I think, therefore I am", "I know, therefore I exist", "I believe, therefore I live", "I doubt, therefore I question"], correct: 0 },
+        { question: "Who is the father of modern philosophy?", answers: ["René Descartes", "Immanuel Kant", "John Locke", "David Hume"], correct: 0 },
+        { question: "What is existentialism?", answers: ["Philosophy of individual existence and freedom", "Study of knowledge", "Theory of ethics", "Political philosophy"], correct: 0 },
+        { question: "Who wrote 'Thus Spoke Zarathustra'?", answers: ["Friedrich Nietzsche", "Jean-Paul Sartre", "Albert Camus", "Martin Heidegger"], correct: 0 },
+        { question: "What is utilitarianism?", answers: ["Greatest happiness for greatest number", "Individual rights", "Divine command", "Social contract"], correct: 0 },
+        { question: "Who is known for the categorical imperative?", answers: ["Immanuel Kant", "John Stuart Mill", "Jeremy Bentham", "Thomas Hobbes"], correct: 0 },
+        { question: "What is epistemology?", answers: ["Study of knowledge", "Study of ethics", "Study of existence", "Study of logic"], correct: 0 },
+        { question: "Who wrote 'Meditations'?", answers: ["Marcus Aurelius", "Seneca", "Epictetus", "Cicero"], correct: 0 },
+        { question: "What is the social contract theory?", answers: ["Agreement between individuals and government", "Economic theory", "Religious doctrine", "Scientific method"], correct: 0 },
+        { question: "Who is associated with the 'will to power'?", answers: ["Friedrich Nietzsche", "Arthur Schopenhauer", "Georg Hegel", "Karl Marx"], correct: 0 },
+        { question: "What is metaphysics?", answers: ["Study of reality and existence", "Study of mind", "Study of ethics", "Study of language"], correct: 0 },
+        { question: "Who wrote 'The Prince'?", answers: ["Niccolò Machiavelli", "Thomas More", "Francis Bacon", "Thomas Hobbes"], correct: 0 },
+        { question: "What is empiricism?", answers: ["Knowledge comes from experience", "Knowledge is innate", "Knowledge is impossible", "Knowledge comes from reason"], correct: 0 },
+        { question: "Who is known for the 'veil of ignorance'?", answers: ["John Rawls", "Robert Nozick", "Michael Sandel", "Alasdair MacIntyre"], correct: 0 }
+    ],
+    olympics: [
+        { question: "Where were the first modern Olympics held?", answers: ["Athens, Greece", "Paris, France", "London, England", "Rome, Italy"], correct: 0 },
+        { question: "What year were the first modern Olympics?", answers: ["1896", "1900", "1892", "1904"], correct: 0 },
+        { question: "How often are the Summer Olympics held?", answers: ["Every 4 years", "Every 2 years", "Every 5 years", "Every 3 years"], correct: 0 },
+        { question: "What are the five Olympic rings represent?", answers: ["Five continents", "Five sports", "Five countries", "Five values"], correct: 0 },
+        { question: "Who has won the most Olympic gold medals?", answers: ["Michael Phelps", "Usain Bolt", "Simone Biles", "Carl Lewis"], correct: 0 },
+        { question: "What is the Olympic motto?", answers: ["Citius, Altius, Fortius (Faster, Higher, Stronger)", "Unity in Diversity", "Peace through Sport", "Excellence and Honor"], correct: 0 },
+        { question: "What sport was reintroduced in 2016 Olympics?", answers: ["Golf", "Rugby", "Baseball", "Softball"], correct: 0 },
+        { question: "What is the marathon distance?", answers: ["26.2 miles", "25 miles", "27 miles", "30 miles"], correct: 0 },
+        { question: "What do the Olympic rings' colors represent?", answers: ["Every nation's flag has at least one color", "Five continents", "Five sports", "Five values"], correct: 0 },
+        { question: "Where were the 2020 Olympics held?", answers: ["Tokyo, Japan", "Beijing, China", "London, England", "Rio de Janeiro, Brazil"], correct: 0 },
+        { question: "What is the decathlon?", answers: ["10 track and field events", "10 swimming events", "10 gymnastics events", "10 cycling events"], correct: 0 },
+        { question: "What is the triathlon?", answers: ["Swimming, cycling, running", "Running, jumping, throwing", "Skiing, skating, bobsledding", "Fencing, shooting, swimming"], correct: 0 },
+        { question: "What is the pentathlon?", answers: ["Five events: fencing, swimming, equestrian, shooting, running", "Five track events", "Five field events", "Five combat sports"], correct: 0 },
+        { question: "What country has hosted the most Olympics?", answers: ["United States", "France", "United Kingdom", "Greece"], correct: 0 },
+        { question: "What is the Olympic flame lit from?", answers: ["Sun's rays in Olympia, Greece", "Previous host city", "Athens stadium", "Mount Olympus"], correct: 0 }
+    ],
+    football: [
+        { question: "How many players are on an American football team on the field?", answers: ["11", "10", "12", "9"], correct: 0 },
+        { question: "How many points is a touchdown worth?", answers: ["6", "7", "5", "8"], correct: 0 },
+        { question: "What is the Super Bowl?", answers: ["NFL championship game", "College championship", "Pro Bowl", "Playoff game"], correct: 0 },
+        { question: "How long is an NFL football field?", answers: ["100 yards", "110 yards", "90 yards", "120 yards"], correct: 0 },
+        { question: "How many quarters are in an NFL game?", answers: ["4", "2", "3", "5"], correct: 0 },
+        { question: "What is a field goal worth?", answers: ["3 points", "2 points", "1 point", "4 points"], correct: 0 },
+        { question: "What is the line of scrimmage?", answers: ["Where the ball is placed for next play", "End zone line", "50-yard line", "Goal line"], correct: 0 },
+        { question: "How many downs does a team get?", answers: ["4", "3", "5", "6"], correct: 0 },
+        { question: "What is a safety worth?", answers: ["2 points", "1 point", "3 points", "6 points"], correct: 0 },
+        { question: "What is the Hail Mary?", answers: ["Long desperate pass", "Running play", "Field goal attempt", "Defensive formation"], correct: 0 },
+        { question: "What is the quarterback's main role?", answers: ["Throw passes and lead offense", "Kick field goals", "Defend against passes", "Run the ball"], correct: 0 },
+        { question: "What is an interception?", answers: ["Defensive player catches pass", "Fumble recovery", "Sack", "Penalty"], correct: 0 },
+        { question: "What is the red zone?", answers: ["Inside opponent's 20-yard line", "End zone", "Midfield", "Own 20-yard line"], correct: 0 },
+        { question: "How long is each quarter in NFL?", answers: ["15 minutes", "12 minutes", "20 minutes", "10 minutes"], correct: 0 },
+        { question: "What is a blitz?", answers: ["Defensive rush with extra players", "Offensive play", "Special teams play", "Penalty"], correct: 0 }
+    ],
+    rock: [
+        { question: "Who is known as the 'King of Rock and Roll'?", answers: ["Elvis Presley", "Chuck Berry", "Little Richard", "Jerry Lee Lewis"], correct: 0 },
+        { question: "What band sang 'Stairway to Heaven'?", answers: ["Led Zeppelin", "The Beatles", "Pink Floyd", "The Rolling Stones"], correct: 0 },
+        { question: "Who was the lead singer of Queen?", answers: ["Freddie Mercury", "David Bowie", "Mick Jagger", "Robert Plant"], correct: 0 },
+        { question: "What is Jimi Hendrix famous for playing?", answers: ["Electric guitar", "Drums", "Bass", "Keyboard"], correct: 0 },
+        { question: "What band sang 'Bohemian Rhapsody'?", answers: ["Queen", "The Beatles", "Led Zeppelin", "The Who"], correct: 0 },
+        { question: "Who is the lead singer of The Rolling Stones?", answers: ["Mick Jagger", "Keith Richards", "Charlie Watts", "Ronnie Wood"], correct: 0 },
+        { question: "What band is known for 'Hotel California'?", answers: ["Eagles", "Fleetwood Mac", "The Doors", "Lynyrd Skynyrd"], correct: 0 },
+        { question: "What is Kurt Cobain associated with?", answers: ["Nirvana", "Pearl Jam", "Soundgarden", "Alice in Chains"], correct: 0 },
+        { question: "What band sang 'Sweet Child O' Mine'?", answers: ["Guns N' Roses", "Bon Jovi", "Aerosmith", "Van Halen"], correct: 0 },
+        { question: "Who is known as 'The Boss'?", answers: ["Bruce Springsteen", "Bob Dylan", "Tom Petty", "Billy Joel"], correct: 0 },
+        { question: "What band is AC/DC?", answers: ["Australian rock band", "British rock band", "American rock band", "Canadian rock band"], correct: 0 },
+        { question: "What is Metallica's genre?", answers: ["Heavy metal", "Punk rock", "Grunge", "Alternative rock"], correct: 0 },
+        { question: "Who sang 'Purple Haze'?", answers: ["Jimi Hendrix", "Janis Joplin", "The Doors", "Jefferson Airplane"], correct: 0 },
+        { question: "What band is known for 'Smoke on the Water'?", answers: ["Deep Purple", "Black Sabbath", "Iron Maiden", "Judas Priest"], correct: 0 },
+        { question: "What is Woodstock?", answers: ["1969 music festival", "Record label", "Concert venue", "Band name"], correct: 0 }
+    ],
+    aviation: [
+        { question: "Who were the Wright Brothers?", answers: ["First to achieve powered flight", "Invented the jet engine", "First to fly solo across Atlantic", "Invented the helicopter"], correct: 0 },
+        { question: "What is the fastest commercial aircraft?", answers: ["Concorde", "Boeing 747", "Airbus A380", "Boeing 787"], correct: 0 },
+        { question: "What does ATC stand for?", answers: ["Air Traffic Control", "Automatic Takeoff Control", "Aviation Technical Center", "Aircraft Testing Center"], correct: 0 },
+        { question: "What is the black box?", answers: ["Flight data recorder", "Engine control unit", "Navigation system", "Communication device"], correct: 0 },
+        { question: "What is the cockpit?", answers: ["Pilot's compartment", "Passenger cabin", "Cargo hold", "Engine room"], correct: 0 },
+        { question: "What is a jumbo jet?", answers: ["Boeing 747", "Airbus A320", "Boeing 737", "Airbus A330"], correct: 0 },
+        { question: "What does Mayday mean?", answers: ["Emergency distress call", "Landing clearance", "Takeoff clearance", "Weather warning"], correct: 0 },
+        { question: "What is the fuselage?", answers: ["Main body of aircraft", "Wings", "Tail", "Engines"], correct: 0 },
+        { question: "Who was Amelia Earhart?", answers: ["First woman to fly solo across Atlantic", "First woman pilot", "Invented autopilot", "First female astronaut"], correct: 0 },
+        { question: "What is a runway?", answers: ["Strip for takeoff and landing", "Taxiway", "Hangar", "Terminal"], correct: 0 },
+        { question: "What is turbulence?", answers: ["Irregular air movement", "Engine failure", "Weather system", "Navigation error"], correct: 0 },
+        { question: "What is the altitude?", answers: ["Height above sea level", "Speed of aircraft", "Distance traveled", "Fuel level"], correct: 0 },
+        { question: "What is a helicopter?", answers: ["Rotary-wing aircraft", "Fixed-wing aircraft", "Glider", "Jet"], correct: 0 },
+        { question: "What does autopilot do?", answers: ["Controls aircraft automatically", "Lands aircraft", "Takes off aircraft", "Refuels aircraft"], correct: 0 },
+        { question: "What is the sound barrier?", answers: ["Speed of sound", "Airport boundary", "Noise limit", "Flight ceiling"], correct: 0 }
+    ],
+    architecture: [
+        { question: "What style is the Parthenon?", answers: ["Greek/Classical", "Roman", "Gothic", "Baroque"], correct: 0 },
+        { question: "Who designed the Guggenheim Museum in New York?", answers: ["Frank Lloyd Wright", "Le Corbusier", "I.M. Pei", "Zaha Hadid"], correct: 0 },
+        { question: "What is a flying buttress?", answers: ["External support for Gothic buildings", "Roof type", "Window style", "Door design"], correct: 0 },
+        { question: "What is the Bauhaus?", answers: ["German art school and design movement", "Building type", "Architectural style", "Construction material"], correct: 0 },
+        { question: "What is a dome?", answers: ["Hemispherical roof", "Pointed arch", "Flat roof", "Sloped roof"], correct: 0 },
+        { question: "Who designed the Sydney Opera House?", answers: ["Jørn Utzon", "Frank Gehry", "Norman Foster", "Renzo Piano"], correct: 0 },
+        { question: "What is Art Deco?", answers: ["1920s-30s decorative style", "Ancient style", "Modern minimalist style", "Renaissance style"], correct: 0 },
+        { question: "What is a skyscraper?", answers: ["Very tall building", "Bridge type", "Monument", "Tower"], correct: 0 },
+        { question: "What is Gothic architecture known for?", answers: ["Pointed arches and tall spires", "Domes", "Columns", "Flat roofs"], correct: 0 },
+        { question: "What is the cantilever?", answers: ["Beam supported at one end only", "Arch type", "Column type", "Roof type"], correct: 0 },
+        { question: "Who designed Fallingwater?", answers: ["Frank Lloyd Wright", "Le Corbusier", "Mies van der Rohe", "Walter Gropius"], correct: 0 },
+        { question: "What is a colonnade?", answers: ["Row of columns", "Type of arch", "Roof structure", "Window arrangement"], correct: 0 },
+        { question: "What is Brutalism?", answers: ["Raw concrete architectural style", "Medieval style", "Ornate style", "Wooden style"], correct: 0 },
+        { question: "What is a facade?", answers: ["Front face of building", "Roof", "Foundation", "Interior wall"], correct: 0 },
+        { question: "What is the Chrysler Building known for?", answers: ["Art Deco style", "Gothic style", "Modern style", "Classical style"], correct: 0 }
+    ],
+    theater: [
+        { question: "Who wrote 'Romeo and Juliet'?", answers: ["William Shakespeare", "Christopher Marlowe", "Ben Jonson", "John Webster"], correct: 0 },
+        { question: "What is Broadway?", answers: ["New York theater district", "London theater district", "Los Angeles theater district", "Chicago theater district"], correct: 0 },
+        { question: "What is a musical?", answers: ["Play with songs and dance", "Opera", "Ballet", "Concert"], correct: 0 },
+        { question: "What is the West End?", answers: ["London theater district", "New York theater district", "Paris theater district", "Sydney theater district"], correct: 0 },
+        { question: "Who wrote 'Hamilton'?", answers: ["Lin-Manuel Miranda", "Andrew Lloyd Webber", "Stephen Sondheim", "Jonathan Larson"], correct: 0 },
+        { question: "What is a soliloquy?", answers: ["Character speaking alone on stage", "Dialogue between two characters", "Song", "Dance"], correct: 0 },
+        { question: "What is 'The Phantom of the Opera'?", answers: ["Musical by Andrew Lloyd Webber", "Shakespeare play", "Ballet", "Opera"], correct: 0 },
+        { question: "What is an intermission?", answers: ["Break between acts", "Opening scene", "Closing scene", "Rehearsal"], correct: 0 },
+        { question: "What is a tragedy?", answers: ["Play with sad/disastrous ending", "Comedy", "Musical", "Romance"], correct: 0 },
+        { question: "Who wrote 'A Streetcar Named Desire'?", answers: ["Tennessee Williams", "Arthur Miller", "Eugene O'Neill", "Edward Albee"], correct: 0 },
+        { question: "What is the Globe Theatre?", answers: ["Shakespeare's theater in London", "Broadway theater", "Greek amphitheater", "Roman theater"], correct: 0 },
+        { question: "What is a monologue?", answers: ["Long speech by one character", "Dialogue", "Song", "Dance"], correct: 0 },
+        { question: "What is 'Les Misérables'?", answers: ["Musical based on Victor Hugo novel", "Shakespeare play", "Opera", "Ballet"], correct: 0 },
+        { question: "What is the fourth wall?", answers: ["Imaginary wall between actors and audience", "Stage backdrop", "Theater entrance", "Dressing room"], correct: 0 },
+        { question: "What is a Tony Award?", answers: ["Broadway theater award", "Film award", "Music award", "TV award"], correct: 0 }
+    ],
+    boardgames: [
+        { question: "What is the objective in Monopoly?", answers: ["Bankrupt other players", "Collect most cards", "Reach finish first", "Score most points"], correct: 0 },
+        { question: "How many squares are on a chess board?", answers: ["64", "81", "49", "100"], correct: 0 },
+        { question: "What is the most valuable letter in Scrabble?", answers: ["Q and Z (10 points)", "X (8 points)", "J and K (5 points)", "All letters equal"], correct: 0 },
+        { question: "What color do you start with in Checkers?", answers: ["Either red or black", "Always red", "Always black", "White"], correct: 0 },
+        { question: "What is Catan about?", answers: ["Settling an island", "Building cities", "Trading resources", "All of the above"], correct: 0 },
+        { question: "How many pieces does each player start with in Backgammon?", answers: ["15", "12", "16", "20"], correct: 0 },
+        { question: "What is the goal in Risk?", answers: ["World domination", "Collect most cards", "Build longest road", "Score most points"], correct: 0 },
+        { question: "What is Clue/Cluedo about?", answers: ["Solving a murder mystery", "Building an empire", "Trading goods", "Racing"], correct: 0 },
+        { question: "How many cards in a standard Uno deck?", answers: ["108", "100", "120", "96"], correct: 0 },
+        { question: "What is Pandemic about?", answers: ["Stopping global diseases", "Building cities", "Trading", "Conquering territories"], correct: 0 },
+        { question: "What is the longest property color group in Monopoly?", answers: ["Orange (3 properties)", "All have 3", "Red (4 properties)", "Green (2 properties)"], correct: 0 },
+        { question: "What is Ticket to Ride about?", answers: ["Building train routes", "Air travel", "Sea voyages", "Road trips"], correct: 0 },
+        { question: "How many players can play standard Chess?", answers: ["2", "4", "6", "8"], correct: 0 },
+        { question: "What is Jenga?", answers: ["Stacking block game", "Card game", "Dice game", "Word game"], correct: 0 },
+        { question: "What is the goal in Candy Land?", answers: ["Reach Candy Castle first", "Collect most candy", "Build candy empire", "Trade candy"], correct: 0 }
+    ],
+    religions: [
+        { question: "What is the holy book of Islam?", answers: ["Quran", "Bible", "Torah", "Vedas"], correct: 0 },
+        { question: "What is the holy book of Christianity?", answers: ["Bible", "Quran", "Torah", "Bhagavad Gita"], correct: 0 },
+        { question: "What is the holy book of Judaism?", answers: ["Torah", "Bible", "Quran", "Talmud"], correct: 0 },
+        { question: "What is the holy book of Hinduism?", answers: ["Vedas", "Quran", "Bible", "Tripitaka"], correct: 0 },
+        { question: "What is Buddhism's founder's name?", answers: ["Siddhartha Gautama (Buddha)", "Confucius", "Lao Tzu", "Mahavira"], correct: 0 },
+        { question: "What is the Five Pillars associated with?", answers: ["Islam", "Christianity", "Judaism", "Hinduism"], correct: 0 },
+        { question: "What is Nirvana in Buddhism?", answers: ["State of enlightenment", "Heaven", "Temple", "Prayer"], correct: 0 },
+        { question: "What is the Sabbath in Judaism?", answers: ["Day of rest (Saturday)", "Prayer time", "Festival", "Fast day"], correct: 0 },
+        { question: "What is karma?", answers: ["Actions and consequences", "Meditation", "Prayer", "Ritual"], correct: 0 },
+        { question: "What is Ramadan?", answers: ["Islamic month of fasting", "Prayer time", "Pilgrimage", "Festival"], correct: 0 },
+        { question: "What is the Hajj?", answers: ["Pilgrimage to Mecca", "Prayer ritual", "Fasting period", "Holy book"], correct: 0 },
+        { question: "What is reincarnation?", answers: ["Rebirth of soul in new body", "Afterlife", "Meditation", "Prayer"], correct: 0 },
+        { question: "What is the Eightfold Path?", answers: ["Buddhist path to enlightenment", "Hindu ritual", "Islamic pillar", "Christian commandment"], correct: 0 },
+        { question: "What is the Trinity in Christianity?", answers: ["Father, Son, Holy Spirit", "Three prophets", "Three books", "Three churches"], correct: 0 },
+        { question: "What is a mosque?", answers: ["Islamic place of worship", "Christian church", "Jewish synagogue", "Hindu temple"], correct: 0 }
+    ],
+    fashion: [
+        { question: "Who is known for the little black dress?", answers: ["Coco Chanel", "Christian Dior", "Yves Saint Laurent", "Gianni Versace"], correct: 0 },
+        { question: "What is haute couture?", answers: ["High-end custom fashion", "Ready-to-wear", "Streetwear", "Vintage clothing"], correct: 0 },
+        { question: "What is the Met Gala?", answers: ["Annual fashion fundraising event", "Fashion week", "Award show", "Trade show"], correct: 0 },
+        { question: "What does LBD stand for?", answers: ["Little Black Dress", "Long Black Dress", "Luxury Brand Design", "Latest Brand Development"], correct: 0 },
+        { question: "Who founded the fashion house Chanel?", answers: ["Coco Chanel", "Karl Lagerfeld", "Christian Dior", "Yves Saint Laurent"], correct: 0 },
+        { question: "What is prêt-à-porter?", answers: ["Ready-to-wear", "Custom-made", "Vintage", "Accessories"], correct: 0 },
+        { question: "What are the 'Big Four' fashion weeks?", answers: ["New York, London, Milan, Paris", "New York, London, Tokyo, Paris", "Milan, Paris, Rome, London", "Paris, Milan, New York, Los Angeles"], correct: 0 },
+        { question: "What is a runway?", answers: ["Platform for fashion shows", "Store section", "Design studio", "Magazine"], correct: 0 },
+        { question: "Who designed the wedding dress for Kate Middleton?", answers: ["Alexander McQueen (Sarah Burton)", "Vera Wang", "Valentino", "Elie Saab"], correct: 0 },
+        { question: "What is Vogue?", answers: ["Fashion magazine", "Fashion brand", "Fashion week", "Fashion award"], correct: 0 },
+        { question: "What is a capsule wardrobe?", answers: ["Minimal essential clothing collection", "Seasonal collection", "Designer collection", "Vintage collection"], correct: 0 },
+        { question: "Who is known for red-soled shoes?", answers: ["Christian Louboutin", "Jimmy Choo", "Manolo Blahnik", "Salvatore Ferragamo"], correct: 0 },
+        { question: "What is fast fashion?", answers: ["Quickly produced trendy clothing", "Luxury fashion", "Vintage fashion", "Custom fashion"], correct: 0 },
+        { question: "What is a fashion icon?", answers: ["Person who influences fashion trends", "Magazine cover", "Award", "Brand"], correct: 0 },
+        { question: "What is the purpose of Fashion Week?", answers: ["Showcase new collections", "Award ceremony", "Trade show", "Charity event"], correct: 0 }
+    ],
+    photography: [
+        { question: "What does SLR stand for?", answers: ["Single-Lens Reflex", "Super Light Recorder", "Standard Light Receiver", "Simple Lens Recorder"], correct: 0 },
+        { question: "What is aperture?", answers: ["Opening that controls light", "Shutter speed", "ISO setting", "Lens type"], correct: 0 },
+        { question: "What does ISO control?", answers: ["Light sensitivity", "Shutter speed", "Aperture size", "Focus"], correct: 0 },
+        { question: "What is the rule of thirds?", answers: ["Composition guideline", "Exposure setting", "Lighting technique", "Editing method"], correct: 0 },
+        { question: "What is bokeh?", answers: ["Blurred background effect", "Sharp focus", "Lighting technique", "Camera type"], correct: 0 },
+        { question: "What is shutter speed?", answers: ["How long sensor is exposed to light", "Aperture size", "ISO level", "Focus speed"], correct: 0 },
+        { question: "What is a DSLR?", answers: ["Digital Single-Lens Reflex camera", "Digital Standard Light Recorder", "Direct Sensor Light Receiver", "Digital Simple Lens Recorder"], correct: 0 },
+        { question: "What is exposure?", answers: ["Amount of light reaching sensor", "Camera type", "Lens type", "Photo size"], correct: 0 },
+        { question: "What is a prime lens?", answers: ["Fixed focal length lens", "Zoom lens", "Wide-angle lens", "Telephoto lens"], correct: 0 },
+        { question: "What is white balance?", answers: ["Color temperature adjustment", "Exposure setting", "Focus setting", "Shutter speed"], correct: 0 },
+        { question: "What is RAW format?", answers: ["Uncompressed image file", "JPEG format", "PNG format", "GIF format"], correct: 0 },
+        { question: "What is the golden hour?", answers: ["Hour after sunrise/before sunset", "Noon", "Midnight", "Any time"], correct: 0 },
+        { question: "What is a tripod used for?", answers: ["Stabilizing camera", "Lighting", "Editing", "Storage"], correct: 0 },
+        { question: "What is depth of field?", answers: ["Range of sharp focus", "Camera depth", "Lens length", "Sensor size"], correct: 0 },
+        { question: "Who invented photography?", answers: ["Joseph Nicéphore Niépce", "Louis Daguerre", "George Eastman", "Edwin Land"], correct: 0 }
+    ],
+    dance: [
+        { question: "What is ballet?", answers: ["Classical dance form", "Modern dance", "Hip-hop", "Jazz dance"], correct: 0 },
+        { question: "What is a pirouette?", answers: ["Spinning turn on one foot", "Jump", "Leap", "Slide"], correct: 0 },
+        { question: "What is hip-hop dance?", answers: ["Street dance style", "Ballroom dance", "Classical dance", "Folk dance"], correct: 0 },
+        { question: "What is a plié in ballet?", answers: ["Bending of knees", "Jump", "Turn", "Leap"], correct: 0 },
+        { question: "What is the tango?", answers: ["Argentine partner dance", "Solo dance", "Group dance", "Ballet move"], correct: 0 },
+        { question: "What is contemporary dance?", answers: ["Modern expressive dance", "Classical ballet", "Folk dance", "Ballroom dance"], correct: 0 },
+        { question: "What is a grand jeté?", answers: ["Large leap in ballet", "Turn", "Slide", "Bend"], correct: 0 },
+        { question: "What is salsa?", answers: ["Latin dance", "Ballet move", "Hip-hop style", "Folk dance"], correct: 0 },
+        { question: "What is breakdancing?", answers: ["Acrobatic street dance", "Ballroom dance", "Ballet", "Folk dance"], correct: 0 },
+        { question: "What is the waltz?", answers: ["Ballroom dance in 3/4 time", "Latin dance", "Hip-hop", "Ballet"], correct: 0 },
+        { question: "What is pointe work in ballet?", answers: ["Dancing on toe tips", "Jumping", "Turning", "Sliding"], correct: 0 },
+        { question: "What is flamenco?", answers: ["Spanish dance", "Latin dance", "Ballroom dance", "Ballet"], correct: 0 },
+        { question: "What is a pas de deux?", answers: ["Dance for two", "Solo dance", "Group dance", "Jump"], correct: 0 },
+        { question: "What is tap dance?", answers: ["Dance with metal-tapped shoes", "Ballet", "Hip-hop", "Ballroom"], correct: 0 },
+        { question: "What is the Nutcracker?", answers: ["Famous ballet", "Dance move", "Dance style", "Dance competition"], correct: 0 }
+    ],
+    classical: [
+        { question: "Who composed the 'Four Seasons'?", answers: ["Antonio Vivaldi", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven"], correct: 0 },
+        { question: "Who composed 'Symphony No. 5'?", answers: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Franz Schubert", "Johannes Brahms"], correct: 0 },
+        { question: "What is an orchestra?", answers: ["Large instrumental ensemble", "Solo performer", "Choir", "Band"], correct: 0 },
+        { question: "Who composed 'The Magic Flute'?", answers: ["Wolfgang Amadeus Mozart", "Ludwig van Beethoven", "Franz Schubert", "Richard Wagner"], correct: 0 },
+        { question: "What is a symphony?", answers: ["Extended orchestral composition", "Solo piece", "Vocal piece", "Chamber music"], correct: 0 },
+        { question: "Who composed 'The Nutcracker'?", answers: ["Pyotr Ilyich Tchaikovsky", "Igor Stravinsky", "Sergei Rachmaninoff", "Dmitri Shostakovich"], correct: 0 },
+        { question: "What is a concerto?", answers: ["Piece for soloist and orchestra", "Solo piece", "Choir piece", "Chamber music"], correct: 0 },
+        { question: "Who is known as the 'Father of the Symphony'?", answers: ["Joseph Haydn", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven", "Franz Schubert"], correct: 0 },
+        { question: "What is an opera?", answers: ["Dramatic work with music", "Instrumental piece", "Dance", "Poetry"], correct: 0 },
+        { question: "Who composed 'Für Elise'?", answers: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Franz Liszt", "Frédéric Chopin"], correct: 0 },
+        { question: "What is a sonata?", answers: ["Composition for one or two instruments", "Orchestral piece", "Vocal piece", "Opera"], correct: 0 },
+        { question: "Who composed 'The Messiah'?", answers: ["George Frideric Handel", "Johann Sebastian Bach", "Antonio Vivaldi", "Henry Purcell"], correct: 0 },
+        { question: "What is chamber music?", answers: ["Music for small ensemble", "Orchestral music", "Solo music", "Vocal music"], correct: 0 },
+        { question: "Who composed 'Moonlight Sonata'?", answers: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Franz Schubert", "Johannes Brahms"], correct: 0 },
+        { question: "What is a fugue?", answers: ["Contrapuntal composition", "Dance form", "Song form", "Opera form"], correct: 0 }
+    ],
+    chess: [
+        { question: "How many squares are on a chess board?", answers: ["64", "81", "49", "100"], correct: 0 },
+        { question: "Which piece can only move diagonally?", answers: ["Bishop", "Rook", "Knight", "Queen"], correct: 0 },
+        { question: "What is checkmate?", answers: ["King is in check with no escape", "King is captured", "All pieces are captured", "Draw"], correct: 0 },
+        { question: "How does the knight move?", answers: ["L-shape (2+1 squares)", "Diagonally", "Straight line", "Any direction"], correct: 0 },
+        { question: "What is castling?", answers: ["King and rook move together", "Pawn promotion", "Check", "Capture"], correct: 0 },
+        { question: "What happens when a pawn reaches the end?", answers: ["Promoted to another piece", "Removed from board", "Becomes king", "Returns to start"], correct: 0 },
+        { question: "What is en passant?", answers: ["Special pawn capture", "Checkmate", "Castling", "Pawn promotion"], correct: 0 },
+        { question: "How many pieces does each player start with?", answers: ["16", "12", "20", "8"], correct: 0 },
+        { question: "What is stalemate?", answers: ["Draw when no legal moves", "Checkmate", "Check", "Win"], correct: 0 },
+        { question: "Which piece is most valuable?", answers: ["Queen", "King", "Rook", "Bishop"], correct: 0 },
+        { question: "What is the opening?", answers: ["First moves of the game", "Endgame", "Middle game", "Checkmate"], correct: 0 },
+        { question: "Who moves first in chess?", answers: ["White", "Black", "Either", "Youngest player"], correct: 0 },
+        { question: "What is a gambit?", answers: ["Sacrificing material for advantage", "Checkmate pattern", "Draw offer", "Endgame"], correct: 0 },
+        { question: "What is the Elo rating?", answers: ["Player skill rating system", "Tournament type", "Chess piece", "Opening move"], correct: 0 },
+        { question: "Who is considered the greatest chess player?", answers: ["Garry Kasparov or Magnus Carlsen", "Bobby Fischer", "Anatoly Karpov", "Mikhail Tal"], correct: 0 }
+    ],
+    trains: [
+        { question: "What is a locomotive?", answers: ["Engine that pulls train", "Passenger car", "Cargo car", "Caboose"], correct: 0 },
+        { question: "What is the gauge?", answers: ["Distance between rails", "Train speed", "Track length", "Train weight"], correct: 0 },
+        { question: "What is the Orient Express?", answers: ["Famous luxury train", "Train station", "Railway company", "Train type"], correct: 0 },
+        { question: "What is a caboose?", answers: ["Last car on freight train", "Engine", "Passenger car", "Dining car"], correct: 0 },
+        { question: "What is the Trans-Siberian Railway?", answers: ["Longest railway line", "Fastest train", "First railway", "Underground railway"], correct: 0 },
+        { question: "What is a bullet train?", answers: ["High-speed train", "Freight train", "Steam train", "Subway train"], correct: 0 },
+        { question: "What is the Underground/Tube?", answers: ["London subway system", "Train type", "Railway company", "Station"], correct: 0 },
+        { question: "What powered early trains?", answers: ["Steam", "Diesel", "Electricity", "Coal"], correct: 0 },
+        { question: "What is a sleeper car?", answers: ["Train car with beds", "Dining car", "Cargo car", "Engine"], correct: 0 },
+        { question: "What is the Shinkansen?", answers: ["Japanese bullet train", "Train station", "Railway company", "Track type"], correct: 0 },
+        { question: "What is a railway junction?", answers: ["Where tracks meet", "Train station", "Engine type", "Signal"], correct: 0 },
+        { question: "What is a monorail?", answers: ["Train on single rail", "Two-rail train", "Underground train", "Freight train"], correct: 0 },
+        { question: "Who invented the steam locomotive?", answers: ["George Stephenson", "James Watt", "Thomas Edison", "Nikola Tesla"], correct: 0 },
+        { question: "What is a railway platform?", answers: ["Where passengers board", "Track section", "Engine part", "Signal"], correct: 0 },
+        { question: "What is the Eurostar?", answers: ["Train connecting UK and Europe", "Train type", "Railway company", "Station"], correct: 0 }
+    ],
+    ships: [
+        { question: "What is the bow of a ship?", answers: ["Front", "Back", "Left side", "Right side"], correct: 0 },
+        { question: "What is the stern?", answers: ["Back of ship", "Front of ship", "Left side", "Right side"], correct: 0 },
+        { question: "What is port side?", answers: ["Left side facing forward", "Right side", "Front", "Back"], correct: 0 },
+        { question: "What is starboard?", answers: ["Right side facing forward", "Left side", "Front", "Back"], correct: 0 },
+        { question: "What is the Titanic famous for?", answers: ["Sinking in 1912", "Speed record", "First cruise ship", "Longest voyage"], correct: 0 },
+        { question: "What is a submarine?", answers: ["Underwater vessel", "Surface ship", "Cargo ship", "Cruise ship"], correct: 0 },
+        { question: "What is the hull?", answers: ["Main body of ship", "Sail", "Deck", "Mast"], correct: 0 },
+        { question: "What is a battleship?", answers: ["Large warship", "Cargo ship", "Cruise ship", "Fishing boat"], correct: 0 },
+        { question: "What is the deck?", answers: ["Floor of ship", "Sail", "Hull", "Mast"], correct: 0 },
+        { question: "What is an aircraft carrier?", answers: ["Ship that carries planes", "Cargo ship", "Cruise ship", "Battleship"], correct: 0 },
+        { question: "What is a frigate?", answers: ["Medium warship", "Cargo ship", "Cruise ship", "Fishing boat"], correct: 0 },
+        { question: "What is the keel?", answers: ["Bottom centerline of ship", "Sail", "Deck", "Mast"], correct: 0 },
+        { question: "What is a galleon?", answers: ["Large sailing ship", "Modern warship", "Submarine", "Cruise ship"], correct: 0 },
+        { question: "What is the bridge?", answers: ["Command center of ship", "Deck", "Hull", "Sail"], correct: 0 },
+        { question: "What is the USS Constitution?", answers: ["Historic US Navy ship", "Aircraft carrier", "Submarine", "Cruise ship"], correct: 0 }
+    ],
+    dinosaurs: [
+        { question: "What does 'dinosaur' mean?", answers: ["Terrible lizard", "Giant reptile", "Ancient beast", "Prehistoric monster"], correct: 0 },
+        { question: "What killed the dinosaurs?", answers: ["Asteroid impact", "Volcano", "Ice age", "Disease"], correct: 0 },
+        { question: "What is the largest dinosaur ever discovered?", answers: ["Argentinosaurus", "Brachiosaurus", "Diplodocus", "Apatosaurus"], correct: 0 },
+        { question: "What is a T-Rex short for?", answers: ["Tyrannosaurus Rex", "Terrible Rex", "Titan Rex", "Triassic Rex"], correct: 0 },
+        { question: "What period did dinosaurs live in?", answers: ["Mesozoic Era", "Paleozoic Era", "Cenozoic Era", "Precambrian Era"], correct: 0 },
+        { question: "What is a paleontologist?", answers: ["Scientist who studies fossils", "Dinosaur hunter", "Museum curator", "Archaeologist"], correct: 0 },
+        { question: "What is a herbivore dinosaur?", answers: ["Plant-eating dinosaur", "Meat-eating dinosaur", "Fish-eating dinosaur", "Omnivore dinosaur"], correct: 0 },
+        { question: "What is a carnivore dinosaur?", answers: ["Meat-eating dinosaur", "Plant-eating dinosaur", "Fish-eating dinosaur", "Omnivore dinosaur"], correct: 0 },
+        { question: "What is a Velociraptor?", answers: ["Small carnivorous dinosaur", "Large herbivore", "Flying reptile", "Marine reptile"], correct: 0 },
+        { question: "What is a Triceratops known for?", answers: ["Three horns", "Long neck", "Sharp teeth", "Wings"], correct: 0 },
+        { question: "What is a Stegosaurus known for?", answers: ["Plates on back", "Long neck", "Sharp claws", "Horns"], correct: 0 },
+        { question: "Were dinosaurs warm or cold-blooded?", answers: ["Debated/possibly warm-blooded", "Definitely cold-blooded", "Definitely warm-blooded", "Neither"], correct: 0 },
+        { question: "What is a fossil?", answers: ["Preserved remains of ancient life", "Dinosaur bone", "Rock formation", "Ancient tool"], correct: 0 },
+        { question: "What modern animals are descendants of dinosaurs?", answers: ["Birds", "Lizards", "Crocodiles", "Turtles"], correct: 0 },
+        { question: "What is the Jurassic period?", answers: ["Middle period of Mesozoic Era", "First period", "Last period", "Ice age"], correct: 0 }
+    ],
+    cooking: [
+        { question: "What is sautéing?", answers: ["Cooking quickly in hot pan with fat", "Boiling", "Baking", "Grilling"], correct: 0 },
+        { question: "What is blanching?", answers: ["Briefly boiling then ice bath", "Deep frying", "Roasting", "Steaming"], correct: 0 },
+        { question: "What is the Maillard reaction?", answers: ["Browning of food", "Caramelization", "Fermentation", "Emulsification"], correct: 0 },
+        { question: "What is mise en place?", answers: ["Everything in its place/prep", "Cooking technique", "French dish", "Kitchen tool"], correct: 0 },
+        { question: "What is braising?", answers: ["Slow cooking in liquid", "Quick frying", "Grilling", "Baking"], correct: 0 },
+        { question: "What is al dente?", answers: ["Firm to the bite", "Fully cooked", "Raw", "Overcooked"], correct: 0 },
+        { question: "What is a roux?", answers: ["Flour and fat mixture", "Sauce", "Spice blend", "Cooking method"], correct: 0 },
+        { question: "What is deglazing?", answers: ["Adding liquid to loosen browned bits", "Removing glaze", "Caramelizing", "Reducing sauce"], correct: 0 },
+        { question: "What is julienne?", answers: ["Thin matchstick cuts", "Dicing", "Mincing", "Chopping"], correct: 0 },
+        { question: "What is emulsification?", answers: ["Mixing oil and water-based liquids", "Whipping cream", "Melting butter", "Boiling"], correct: 0 },
+        { question: "What is sous vide?", answers: ["Vacuum-sealed cooking in water bath", "Grilling", "Frying", "Baking"], correct: 0 },
+        { question: "What is caramelization?", answers: ["Browning of sugars", "Maillard reaction", "Burning", "Melting"], correct: 0 },
+        { question: "What is a reduction?", answers: ["Thickening by evaporation", "Diluting", "Blending", "Straining"], correct: 0 },
+        { question: "What is poaching?", answers: ["Gentle cooking in liquid", "Frying", "Grilling", "Baking"], correct: 0 },
+        { question: "What is tempering?", answers: ["Gradually raising temperature", "Cooling quickly", "Mixing", "Seasoning"], correct: 0 }
+    ],
+    wine: [
+        { question: "What is a sommelier?", answers: ["Wine expert", "Bartender", "Chef", "Waiter"], correct: 0 },
+        { question: "What is Champagne?", answers: ["Sparkling wine from Champagne, France", "Any sparkling wine", "White wine", "Red wine"], correct: 0 },
+        { question: "What is tannin in wine?", answers: ["Compound from grape skins", "Sugar", "Alcohol", "Acid"], correct: 0 },
+        { question: "What is a dry wine?", answers: ["Wine with little residual sugar", "Old wine", "Red wine", "Expensive wine"], correct: 0 },
+        { question: "What grape makes Chianti?", answers: ["Sangiovese", "Cabernet Sauvignon", "Merlot", "Pinot Noir"], correct: 0 },
+        { question: "What is the process of making wine called?", answers: ["Vinification", "Fermentation", "Distillation", "Brewing"], correct: 0 },
+        { question: "What is a vintage?", answers: ["Year grapes were harvested", "Wine age", "Wine quality", "Wine region"], correct: 0 },
+        { question: "What is port wine?", answers: ["Fortified wine from Portugal", "French wine", "Sparkling wine", "White wine"], correct: 0 },
+        { question: "What is the difference between whiskey and whisky?", answers: ["Spelling varies by country", "Different grains", "Different aging", "Different proof"], correct: 0 },
+        { question: "What is proof in alcohol?", answers: ["Twice the alcohol percentage", "Alcohol percentage", "Quality measure", "Age measure"], correct: 0 },
+        { question: "What is a single malt?", answers: ["Whisky from one distillery", "Blended whisky", "Bourbon", "Rye"], correct: 0 },
+        { question: "What is fermentation?", answers: ["Yeast converting sugar to alcohol", "Aging process", "Distillation", "Filtering"], correct: 0 },
+        { question: "What is cognac?", answers: ["French brandy", "Wine", "Whiskey", "Rum"], correct: 0 },
+        { question: "What is the 'nose' of wine?", answers: ["Aroma/smell", "Taste", "Color", "Texture"], correct: 0 },
+        { question: "What temperature should red wine be served?", answers: ["Room temperature (60-65°F)", "Chilled", "Hot", "Frozen"], correct: 0 }
+    ],
+    gardening: [
+        { question: "What is an annual plant?", answers: ["Lives one growing season", "Lives many years", "Lives two years", "Never dies"], correct: 0 },
+        { question: "What is a perennial plant?", answers: ["Lives many years", "Lives one season", "Lives two years", "Indoor plant"], correct: 0 },
+        { question: "What is composting?", answers: ["Decomposing organic matter for soil", "Planting", "Watering", "Pruning"], correct: 0 },
+        { question: "What is mulch?", answers: ["Protective layer on soil", "Fertilizer", "Pesticide", "Soil type"], correct: 0 },
+        { question: "What is pruning?", answers: ["Trimming plants", "Watering", "Fertilizing", "Planting"], correct: 0 },
+        { question: "What is photosynthesis?", answers: ["Plants making food from sunlight", "Plant growth", "Flowering", "Seed production"], correct: 0 },
+        { question: "What is a greenhouse?", answers: ["Structure for growing plants", "Garden tool", "Plant type", "Fertilizer"], correct: 0 },
+        { question: "What is germination?", answers: ["Seed sprouting", "Flowering", "Fruiting", "Dying"], correct: 0 },
+        { question: "What is deadheading?", answers: ["Removing spent flowers", "Pruning", "Watering", "Fertilizing"], correct: 0 },
+        { question: "What is pH in soil?", answers: ["Acidity/alkalinity level", "Nutrient level", "Water content", "Temperature"], correct: 0 },
+        { question: "What is hardening off?", answers: ["Acclimating plants to outdoors", "Pruning", "Fertilizing", "Watering"], correct: 0 },
+        { question: "What is a bulb?", answers: ["Underground storage organ", "Flower", "Seed", "Root"], correct: 0 },
+        { question: "What is cross-pollination?", answers: ["Pollen transfer between plants", "Self-pollination", "Fertilizing", "Pruning"], correct: 0 },
+        { question: "What are heirloom plants?", answers: ["Open-pollinated traditional varieties", "Hybrid plants", "GMO plants", "Wild plants"], correct: 0 },
+        { question: "What is nitrogen used for in plants?", answers: ["Leaf growth", "Root growth", "Flowering", "Fruiting"], correct: 0 }
+    ],
+    programming: [
+        { question: "What does HTML stand for?", answers: ["HyperText Markup Language", "High Tech Modern Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"], correct: 0 },
+        { question: "What is a variable?", answers: ["Storage location for data", "Function", "Loop", "Class"], correct: 0 },
+        { question: "What is a loop?", answers: ["Repeated execution of code", "Function", "Variable", "Class"], correct: 0 },
+        { question: "What is debugging?", answers: ["Finding and fixing errors", "Writing code", "Testing code", "Compiling code"], correct: 0 },
+        { question: "What is an algorithm?", answers: ["Step-by-step procedure", "Programming language", "Data structure", "Function"], correct: 0 },
+        { question: "What is open source?", answers: ["Publicly accessible code", "Paid software", "Closed software", "Operating system"], correct: 0 },
+        { question: "What is a function?", answers: ["Reusable block of code", "Variable", "Loop", "Class"], correct: 0 },
+        { question: "What is Python?", answers: ["Programming language", "Snake", "Framework", "Database"], correct: 0 },
+        { question: "What is Git?", answers: ["Version control system", "Programming language", "Database", "Framework"], correct: 0 },
+        { question: "What is an API?", answers: ["Application Programming Interface", "Advanced Programming Interface", "Automated Program Integration", "Application Process Integration"], correct: 0 },
+        { question: "What is a bug?", answers: ["Error in code", "Feature", "Function", "Variable"], correct: 0 },
+        { question: "What is JavaScript?", answers: ["Programming language for web", "Java", "Coffee", "Framework"], correct: 0 },
+        { question: "What is a database?", answers: ["Organized data storage", "Programming language", "Framework", "Algorithm"], correct: 0 },
+        { question: "What is machine learning?", answers: ["AI that learns from data", "Computer hardware", "Programming language", "Database"], correct: 0 },
+        { question: "What is the cloud?", answers: ["Remote servers for storage/computing", "Weather", "Software", "Hardware"], correct: 0 }
+    ],
+    internet: [
+        { question: "What was the first social media site?", answers: ["Six Degrees (1997)", "Friendster", "MySpace", "Facebook"], correct: 0 },
+        { question: "What does 'WWW' stand for?", answers: ["World Wide Web", "Wide World Web", "World Web Wide", "Web World Wide"], correct: 0 },
+        { question: "What is a meme?", answers: ["Viral cultural idea/image", "Video", "Website", "App"], correct: 0 },
+        { question: "What is doxxing?", answers: ["Publishing private information", "Hacking", "Trolling", "Spamming"], correct: 0 },
+        { question: "What is a troll?", answers: ["Person who provokes online", "Hacker", "Moderator", "Admin"], correct: 0 },
+        { question: "What is clickbait?", answers: ["Sensational headlines for clicks", "Virus", "Ad", "Spam"], correct: 0 },
+        { question: "What is AFK?", answers: ["Away From Keyboard", "Always For Keeps", "After Fake Knowledge", "All For Kids"], correct: 0 },
+        { question: "What is a GIF?", answers: ["Animated image format", "Video format", "Audio format", "Text format"], correct: 0 },
+        { question: "What is Reddit known for?", answers: ["Discussion forums/subreddits", "Photos", "Videos", "Shopping"], correct: 0 },
+        { question: "What is 4chan?", answers: ["Anonymous imageboard", "Social media", "News site", "Shopping site"], correct: 0 },
+        { question: "What does 'OP' mean?", answers: ["Original Poster", "Overpowered", "Open Post", "Online Person"], correct: 0 },
+        { question: "What is a copypasta?", answers: ["Copied and pasted text", "Italian food", "Meme format", "Emoji"], correct: 0 },
+        { question: "What is rickrolling?", answers: ["Tricking someone to watch Rick Astley", "Hacking", "Trolling", "Spamming"], correct: 0 },
+        { question: "What is NSFW?", answers: ["Not Safe For Work", "New Software For Windows", "Never Stop Fighting Wolves", "Not Suitable For Web"], correct: 0 },
+        { question: "What is a subreddit?", answers: ["Community on Reddit", "Type of meme", "Website", "App"], correct: 0 }
+    ],
+    fitness: [
+        { question: "What is cardio?", answers: ["Aerobic exercise", "Strength training", "Stretching", "Yoga"], correct: 0 },
+        { question: "What is a rep?", answers: ["Repetition of exercise", "Set", "Workout", "Rest period"], correct: 0 },
+        { question: "What is a set?", answers: ["Group of reps", "Single rep", "Workout", "Exercise"], correct: 0 },
+        { question: "What is HIIT?", answers: ["High-Intensity Interval Training", "Heavy Intensity Interval Training", "High Impact Interval Training", "Hard Intensity Interval Training"], correct: 0 },
+        { question: "What is BMI?", answers: ["Body Mass Index", "Body Muscle Index", "Basic Metabolic Index", "Body Measurement Index"], correct: 0 },
+        { question: "What is a plank?", answers: ["Core exercise holding position", "Leg exercise", "Arm exercise", "Cardio"], correct: 0 },
+        { question: "What is a burpee?", answers: ["Full-body exercise", "Leg exercise", "Arm exercise", "Core exercise"], correct: 0 },
+        { question: "What is protein used for?", answers: ["Muscle repair and growth", "Energy", "Hydration", "Flexibility"], correct: 0 },
+        { question: "What is a deadlift?", answers: ["Lifting weight from ground", "Bench press", "Squat", "Curl"], correct: 0 },
+        { question: "What is flexibility?", answers: ["Range of motion", "Strength", "Endurance", "Speed"], correct: 0 },
+        { question: "What is a squat?", answers: ["Leg exercise bending knees", "Arm exercise", "Core exercise", "Cardio"], correct: 0 },
+        { question: "What is yoga?", answers: ["Mind-body practice", "Cardio", "Strength training", "Sport"], correct: 0 },
+        { question: "What is a marathon?", answers: ["26.2 mile race", "13.1 mile race", "10K race", "5K race"], correct: 0 },
+        { question: "What is CrossFit?", answers: ["High-intensity fitness program", "Yoga style", "Running program", "Diet"], correct: 0 },
+        { question: "What is stretching for?", answers: ["Flexibility and injury prevention", "Strength", "Cardio", "Weight loss"], correct: 0 }
+    ],
+    esports: [
+        { question: "What is League of Legends?", answers: ["MOBA game", "FPS game", "Sports game", "RPG game"], correct: 0 },
+        { question: "What is Twitch?", answers: ["Live streaming platform", "Game", "Tournament", "Team"], correct: 0 },
+        { question: "What is CS:GO?", answers: ["Counter-Strike: Global Offensive", "Call of Duty", "Fortnite", "Valorant"], correct: 0 },
+        { question: "What is Dota 2?", answers: ["MOBA game", "FPS game", "Sports game", "Fighting game"], correct: 0 },
+        { question: "What is The International?", answers: ["Dota 2 championship", "League tournament", "CS:GO tournament", "Fortnite tournament"], correct: 0 },
+        { question: "What is a MOBA?", answers: ["Multiplayer Online Battle Arena", "Massive Online Battle Arena", "Modern Online Battle Arena", "Multiple Online Battle Arena"], correct: 0 },
+        { question: "What is Faker famous for?", answers: ["League of Legends player", "CS:GO player", "Dota 2 player", "Fortnite player"], correct: 0 },
+        { question: "What is an FPS game?", answers: ["First-Person Shooter", "Fast-Paced Shooter", "Free Player Shooter", "Final Player Standing"], correct: 0 },
+        { question: "What is Overwatch?", answers: ["Team-based FPS", "MOBA", "Battle royale", "RPG"], correct: 0 },
+        { question: "What is a battle royale?", answers: ["Last player/team standing", "Team deathmatch", "Capture the flag", "Racing"], correct: 0 },
+        { question: "What is Fortnite known for?", answers: ["Battle royale and building", "MOBA gameplay", "Racing", "Sports"], correct: 0 },
+        { question: "What is a pro gamer?", answers: ["Professional esports player", "Casual player", "Streamer", "Developer"], correct: 0 },
+        { question: "What is Valorant?", answers: ["Tactical FPS", "MOBA", "Battle royale", "RPG"], correct: 0 },
+        { question: "What is EVO?", answers: ["Fighting game tournament", "FPS tournament", "MOBA tournament", "Racing tournament"], correct: 0 },
+        { question: "What is a meta?", answers: ["Most effective tactics available", "Map", "Mode", "Match"], correct: 0 }
+    ],
+    podcasts: [
+        { question: "What is a podcast?", answers: ["Digital audio program", "Video show", "Radio station", "Music album"], correct: 0 },
+        { question: "What is 'The Joe Rogan Experience'?", answers: ["Popular interview podcast", "News podcast", "Comedy show", "Music podcast"], correct: 0 },
+        { question: "What is 'Serial'?", answers: ["True crime podcast", "Comedy podcast", "News podcast", "Sports podcast"], correct: 0 },
+        { question: "What does RSS stand for?", answers: ["Really Simple Syndication", "Radio Streaming Service", "Real Sound System", "Remote Streaming Service"], correct: 0 },
+        { question: "What is NPR?", answers: ["National Public Radio", "New Podcast Radio", "National Podcast Radio", "News Public Radio"], correct: 0 },
+        { question: "What is 'This American Life'?", answers: ["Storytelling podcast/radio show", "News podcast", "Comedy podcast", "Sports podcast"], correct: 0 },
+        { question: "What platform is Spotify?", answers: ["Music and podcast streaming", "Video streaming", "Social media", "News site"], correct: 0 },
+        { question: "What is a podcast host?", answers: ["Person who presents podcast", "Website", "App", "Equipment"], correct: 0 },
+        { question: "What is 'Stuff You Should Know'?", answers: ["Educational podcast", "News podcast", "Comedy podcast", "Sports podcast"], correct: 0 },
+        { question: "What is a podcast episode?", answers: ["Single installment of podcast", "Season", "Series", "Channel"], correct: 0 },
+        { question: "What is 'My Favorite Murder'?", answers: ["True crime comedy podcast", "News podcast", "History podcast", "Sports podcast"], correct: 0 },
+        { question: "What is Apple Podcasts?", answers: ["Podcast platform by Apple", "Music app", "Video app", "Social media"], correct: 0 },
+        { question: "What is a podcast network?", answers: ["Group of related podcasts", "Single podcast", "Streaming service", "Radio station"], correct: 0 },
+        { question: "What is 'Radiolab'?", answers: ["Science and philosophy podcast", "News podcast", "Comedy podcast", "Sports podcast"], correct: 0 },
+        { question: "What is patreon for podcasts?", answers: ["Fan funding platform", "Streaming service", "Social media", "Advertising"], correct: 0 }
+    ],
+    weather: [
+        { question: "What is meteorology?", answers: ["Study of weather", "Study of meteors", "Study of climate", "Study of space"], correct: 0 },
+        { question: "What is a hurricane?", answers: ["Tropical cyclone", "Tornado", "Thunderstorm", "Blizzard"], correct: 0 },
+        { question: "What is a tornado?", answers: ["Rotating column of air", "Hurricane", "Thunderstorm", "Blizzard"], correct: 0 },
+        { question: "What is humidity?", answers: ["Water vapor in air", "Temperature", "Air pressure", "Wind speed"], correct: 0 },
+        { question: "What is a cold front?", answers: ["Boundary of cold air mass", "Low pressure", "High pressure", "Warm air"], correct: 0 },
+        { question: "What is precipitation?", answers: ["Water falling from sky", "Humidity", "Temperature", "Wind"], correct: 0 },
+        { question: "What is the jet stream?", answers: ["Fast-moving air current", "Ocean current", "Wind pattern", "Storm system"], correct: 0 },
+        { question: "What is barometric pressure?", answers: ["Atmospheric pressure", "Temperature", "Humidity", "Wind speed"], correct: 0 },
+        { question: "What is a blizzard?", answers: ["Severe snowstorm", "Hurricane", "Tornado", "Thunderstorm"], correct: 0 },
+        { question: "What is El Niño?", answers: ["Warming of Pacific Ocean", "Hurricane", "Drought", "Flood"], correct: 0 },
+        { question: "What is dew point?", answers: ["Temperature for condensation", "Freezing point", "Boiling point", "Melting point"], correct: 0 },
+        { question: "What is a cumulus cloud?", answers: ["Fluffy white cloud", "Rain cloud", "High thin cloud", "Storm cloud"], correct: 0 },
+        { question: "What is climate?", answers: ["Long-term weather patterns", "Daily weather", "Temperature", "Humidity"], correct: 0 },
+        { question: "What is the greenhouse effect?", answers: ["Trapping of heat in atmosphere", "Global cooling", "Ozone depletion", "Acid rain"], correct: 0 },
+        { question: "What is a monsoon?", answers: ["Seasonal wind and rain pattern", "Hurricane", "Tornado", "Drought"], correct: 0 }
+    ]
+}
+
+
+// ===== Game State =====
+let currentTopic = null;
+let currentQuestionIndex = 0;
+let score = 0;
+let questions = [];
+
+// ===== Medal System =====
+const MEDAL_BRONZE = 'bronze';
+const MEDAL_SILVER = 'silver';
+const MEDAL_GOLD = 'gold';
+
+function getMedalForPercentage(percentage) {
+    if (percentage >= 91) return MEDAL_GOLD;
+    if (percentage >= 41) return MEDAL_SILVER;
+    return MEDAL_BRONZE;
+}
+
+function getMedalEmoji(medal) {
+    switch (medal) {
+        case MEDAL_GOLD: return '🥇';
+        case MEDAL_SILVER: return '🥈';
+        case MEDAL_BRONZE: return '🥉';
+        default: return '';
+    }
+}
+
+function getMedalValue(medal) {
+    switch (medal) {
+        case MEDAL_GOLD: return 3;
+        case MEDAL_SILVER: return 2;
+        case MEDAL_BRONZE: return 1;
+        default: return 0;
+    }
+}
+
+function loadMedals() {
+    const saved = localStorage.getItem('triviaMedals');
+    return saved ? JSON.parse(saved) : {};
+}
+
+function saveMedal(topic, medal) {
+    const medals = loadMedals();
+    const currentMedal = medals[topic];
+
+    // Only save if it's a better medal (or first medal)
+    if (!currentMedal || getMedalValue(medal) > getMedalValue(currentMedal)) {
+        medals[topic] = medal;
+        localStorage.setItem('triviaMedals', JSON.stringify(medals));
+        return true; // Medal was upgraded
+    }
+    return false; // Medal was not upgraded
+}
+
+function displayMedals() {
+    const medals = loadMedals();
+    const medalElements = document.querySelectorAll('.topic-medal');
+
+    medalElements.forEach(element => {
+        const topic = element.dataset.topic;
+        const medal = medals[topic];
+        if (medal) {
+            element.textContent = getMedalEmoji(medal);
+        } else {
+            element.textContent = '';
+        }
+    });
+}
+
+// ===== DOM Elements =====
+const topicView = document.getElementById('topic-view');
+const quizView = document.getElementById('quiz-view');
+const resultsView = document.getElementById('results-view');
+
+const topicsGrid = document.getElementById('topics-grid');
+const questionCounter = document.getElementById('question-counter');
+const questionText = document.getElementById('question-text');
+const answersContainer = document.getElementById('answers-container');
+const answerButtons = document.querySelectorAll('.answer-btn');
+
+const finalScore = document.getElementById('final-score');
+const scorePercentage = document.getElementById('score-percentage');
+const resultsMessage = document.getElementById('results-message');
+
+const backToTopicsBtn = document.getElementById('back-to-topics-btn');
+const returnToTopicsBtn = document.getElementById('return-to-topics-btn');
+
+// ===== Event Listeners =====
+topicsGrid.addEventListener('click', (e) => {
+    const topicCard = e.target.closest('.topic-card');
+    if (topicCard) {
+        const topic = topicCard.dataset.topic;
+        startQuiz(topic);
+    }
+});
+
+answersContainer.addEventListener('click', (e) => {
+    const answerBtn = e.target.closest('.answer-btn');
+    if (answerBtn && !answerBtn.classList.contains('correct') && !answerBtn.classList.contains('incorrect')) {
+        checkAnswer(parseInt(answerBtn.dataset.answer));
+    }
+});
+
+backToTopicsBtn.addEventListener('click', () => {
+    showView('topic');
+    resetQuiz();
+});
+
+returnToTopicsBtn.addEventListener('click', () => {
+    showView('topic');
+    resetQuiz();
+});
+
+// ===== Helper Functions =====
+function shuffleAnswers(question) {
+    // Create array of answer objects with original index
+    const answersWithIndex = question.answers.map((answer, index) => ({
+        text: answer,
+        isCorrect: index === question.correct
+    }));
+
+    // Shuffle the array using Fisher-Yates algorithm
+    for (let i = answersWithIndex.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [answersWithIndex[i], answersWithIndex[j]] = [answersWithIndex[j], answersWithIndex[i]];
+    }
+
+    // Find new position of correct answer
+    const newCorrectIndex = answersWithIndex.findIndex(item => item.isCorrect);
+
+    return {
+        answers: answersWithIndex.map(item => item.text),
+        correct: newCorrectIndex
+    };
+}
+
+// ===== Game Functions =====
+function startQuiz(topic) {
+    console.log('=== startQuiz called with topic:', topic);
+
+    // Validate topic exists
+    if (!triviaData[topic]) {
+        console.error(`Topic "${topic}" not found in triviaData`);
+        alert(`Sorry, questions for "${topic}" are not available yet.`);
+        return;
+    }
+    console.log('Topic data found, questions count:', triviaData[topic].length);
+
+    currentTopic = topic;
+    currentQuestionIndex = 0;
+    score = 0;
+
+    // Shuffle answers for each question
+    console.log('Shuffling answers...');
+    questions = triviaData[topic].map(q => {
+        const shuffled = shuffleAnswers(q);
+        return {
+            question: q.question,
+            answers: shuffled.answers,
+            correct: shuffled.correct
+        };
+    });
+    console.log('Questions shuffled, total:', questions.length);
+
+    console.log('Calling showView("quiz")...');
+    showView('quiz');
+    console.log('Calling displayQuestion()...');
+    displayQuestion();
+    console.log('=== startQuiz completed');
+}
+
+function displayQuestion() {
+    const question = questions[currentQuestionIndex];
+
+    questionCounter.textContent = `Question ${currentQuestionIndex + 1} of 15`;
+    questionText.textContent = question.question;
+
+    answerButtons.forEach((btn, index) => {
+        btn.textContent = question.answers[index];
+        btn.classList.remove('correct', 'incorrect');
+        btn.disabled = false;
+    });
+}
+
+function checkAnswer(selectedAnswer) {
+    const question = questions[currentQuestionIndex];
+    const isCorrect = selectedAnswer === question.correct;
+
+    if (isCorrect) {
+        score++;
+        answerButtons[selectedAnswer].classList.add('correct');
+    } else {
+        answerButtons[selectedAnswer].classList.add('incorrect');
+        answerButtons[question.correct].classList.add('correct');
+    }
+
+    // Disable all buttons
+    answerButtons.forEach(btn => btn.disabled = true);
+
+    // Move to next question or show results
+    setTimeout(() => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < 15) {
+            displayQuestion();
+        } else {
+            showResults();
+        }
+    }, 1500);
+}
+
+function showResults() {
+    const percentage = Math.round((score / 15) * 100);
+
+    finalScore.textContent = score;
+    scorePercentage.textContent = `${percentage}%`;
+
+    // Determine trophy and message based on percentage
+    let trophy = '';
+    let message = '';
+
+    if (percentage >= 91) {
+        // Gold trophy: 91-100%
+        trophy = '🥇';
+        if (percentage === 100) {
+            message = '🎉 Perfect score! You\'re a true trivia master!';
+        } else {
+            message = '🌟 Excellent work! You really know your stuff!';
+        }
+    } else if (percentage >= 41) {
+        // Silver trophy: 41-90%
+        trophy = '🥈';
+        if (percentage >= 60) {
+            message = '👍 Good job! You did well!';
+        } else {
+            message = '📚 Not bad! Keep learning and try again!';
+        }
+    } else {
+        // Bronze trophy: 0-40%
+        trophy = '🥉';
+        message = '💪 Keep practicing! You\'ll do better next time!';
+    }
+
+    // Save medal for this topic
+    const medal = getMedalForPercentage(percentage);
+    saveMedal(currentTopic, medal);
+
+    // Update trophy icon and message
+    const resultsIcon = document.querySelector('.results-icon');
+    resultsIcon.textContent = trophy;
+    resultsMessage.textContent = message;
+
+    showView('results');
+}
+
+function showView(view) {
+    topicView.classList.remove('active');
+    quizView.classList.remove('active');
+    resultsView.classList.remove('active');
+
+    if (view === 'topic') {
+        topicView.classList.add('active');
+        displayMedals(); // Refresh medals when returning to topics
+    } else if (view === 'quiz') {
+        quizView.classList.add('active');
+    } else if (view === 'results') {
+        resultsView.classList.add('active');
+    }
+}
+
+function resetQuiz() {
+    currentTopic = null;
+    currentQuestionIndex = 0;
+    score = 0;
+    questions = [];
+}
+
+// ===== Initialize =====
+showView('topic');
+displayMedals(); // Load and display saved medals on page load
