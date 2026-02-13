@@ -1767,11 +1767,78 @@ const resultsMessage = document.getElementById('results-message');
 
 const backToTopicsBtn = document.getElementById('back-to-topics-btn');
 const returnToTopicsBtn = document.getElementById('return-to-topics-btn');
+const musicToggleBtn = document.getElementById('music-toggle');
+
+// ===== Audio System =====
+let audioCtx = null;
+const bgMusic = new Audio('background-music.mp3');
+bgMusic.loop = true;
+bgMusic.volume = 0.15; // Lowered from 0.4 for better balance with click sounds
+let isMusicPlaying = false;
+
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}
+
+function playClickSound() {
+    try {
+        initAudio();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.05);
+
+        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime); // Increased from 0.1
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.05);
+    } catch (e) {
+        console.warn('Click sound could not be played:', e);
+    }
+}
+
+// Custom Background Music Control
+function startBackgroundMusic() {
+    if (isMusicPlaying) return;
+
+    isMusicPlaying = true;
+    musicToggleBtn.classList.remove('off');
+
+    bgMusic.play().catch(e => {
+        console.warn('Background music failed to play:', e);
+    });
+}
+
+function stopBackgroundMusic() {
+    isMusicPlaying = false;
+    musicToggleBtn.classList.add('off');
+    bgMusic.pause();
+}
+
+function toggleMusic() {
+    if (isMusicPlaying) {
+        stopBackgroundMusic();
+    } else {
+        startBackgroundMusic();
+    }
+}
 
 // ===== Event Listeners =====
 topicsGrid.addEventListener('click', (e) => {
     const topicCard = e.target.closest('.topic-card');
     if (topicCard) {
+        playClickSound();
+        if (!isMusicPlaying && !musicToggleBtn.classList.contains('off')) {
+            startBackgroundMusic();
+        }
         const topic = topicCard.dataset.topic;
         startQuiz(topic);
     }
@@ -1780,18 +1847,26 @@ topicsGrid.addEventListener('click', (e) => {
 answersContainer.addEventListener('click', (e) => {
     const answerBtn = e.target.closest('.answer-btn');
     if (answerBtn && !answerBtn.classList.contains('correct') && !answerBtn.classList.contains('incorrect')) {
+        playClickSound();
         checkAnswer(parseInt(answerBtn.dataset.answer));
     }
 });
 
 backToTopicsBtn.addEventListener('click', () => {
+    playClickSound();
     showView('topic');
     resetQuiz();
 });
 
 returnToTopicsBtn.addEventListener('click', () => {
+    playClickSound();
     showView('topic');
     resetQuiz();
+});
+
+musicToggleBtn.addEventListener('click', () => {
+    playClickSound();
+    toggleMusic();
 });
 
 // ===== Helper Functions =====

@@ -90,9 +90,57 @@ body {
 
 /* ===== Header ===== */
 .header {
-    text-align: center;
     margin-bottom: var(--spacing-xl);
     padding: var(--spacing-lg) 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.music-toggle-btn {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+    font-size: 1.5rem;
+}
+
+.music-toggle-btn:hover {
+    background: var(--bg-card-hover);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--accent-primary);
+}
+
+.music-toggle-btn.off {
+    opacity: 0.6;
+}
+
+.music-toggle-btn.off .music-icon::after {
+    content: '/';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-weight: bold;
+    color: var(--accent-error);
+}
+
+.music-icon {
+    position: relative;
 }
 
 .title {
