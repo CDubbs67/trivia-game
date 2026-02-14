@@ -1870,6 +1870,14 @@ musicToggleBtn.addEventListener('click', () => {
 });
 
 // ===== Helper Functions =====
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
 function shuffleAnswers(question) {
     // Create array of answer objects with original index
     const answersWithIndex = question.answers.map((answer, index) => ({
@@ -1878,10 +1886,7 @@ function shuffleAnswers(question) {
     }));
 
     // Shuffle the array using Fisher-Yates algorithm
-    for (let i = answersWithIndex.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [answersWithIndex[i], answersWithIndex[j]] = [answersWithIndex[j], answersWithIndex[i]];
-    }
+    shuffleArray(answersWithIndex);
 
     // Find new position of correct answer
     const newCorrectIndex = answersWithIndex.findIndex(item => item.isCorrect);
@@ -1908,9 +1913,13 @@ function startQuiz(topic) {
     currentQuestionIndex = 0;
     score = 0;
 
-    // Shuffle answers for each question
-    console.log('Shuffling answers...');
-    questions = triviaData[topic].map(q => {
+    // Shuffle the questions for this topic
+    console.log('Shuffling questions...');
+    let allQuestions = [...triviaData[topic]];
+    shuffleArray(allQuestions);
+
+    // Take the first 15 questions and shuffle their answers
+    questions = allQuestions.slice(0, 15).map(q => {
         const shuffled = shuffleAnswers(q);
         return {
             question: q.question,
@@ -1918,7 +1927,7 @@ function startQuiz(topic) {
             correct: shuffled.correct
         };
     });
-    console.log('Questions shuffled, total:', questions.length);
+    console.log('Questions selected and answers shuffled, total:', questions.length);
 
     console.log('Calling showView("quiz")...');
     showView('quiz');
